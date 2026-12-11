@@ -16,6 +16,11 @@
       "source": "/feedback",
       "destination": "/birdmen-feedback",
       "permanent": true
+    },
+    {
+      "source": "/birdmen-intake",
+      "destination": "/fly-with-birdmen",
+      "permanent": true
     }
   ]
 }
