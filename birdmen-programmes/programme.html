@@ -28,7 +28,7 @@
     </div>
   </section>
 
-  <main class="wrap detail" id="main"><p class="note" role="status">Loading…</p></main>
+  <main class="detail-bands" id="main"><div class="wrap"><p class="note" role="status">Loading…</p></div></main>
 
   <footer class="site-foot">
     <div class="wrap">
@@ -42,24 +42,33 @@
   const main = document.getElementById('main')
   loadProgrammes().then((list) => {
     const p = list.find((x) => x.slug === slug)
-    if (!p) { main.innerHTML = '<p>We could not find that programme. <a href="/birdmen-programmes">See all programmes</a>.</p>'; return }
+    if (!p) { main.innerHTML = '<div class="wrap"><p>We could not find that programme. <a href="/birdmen-programmes">See all programmes</a>.</p></div>'; return }
     document.title = `${p.name} | Birdmen Paragliding`
     document.getElementById('hero').style.backgroundImage = `url('${photo(p)}')`
     document.getElementById('kind').textContent = p.kind
     document.getElementById('name').textContent = p.name
     document.getElementById('line').textContent = p.tagline
     const button = mainButton(p), apply = esc(applyUrl(p))
-    const dates = p.dates.length ? `<section><h2>Upcoming dates</h2><ul class="dates">${p.dates.map((d) => `<li>
+    const dates = p.dates.length ? `<section class="bg-a"><div class="wrap"><h2>Upcoming dates</h2><ul class="dates">${p.dates.map((d) => `<li>
         <div><strong>${esc(dateRange(d.start_date, d.end_date))}</strong><span class="note">${esc([d.name, d.price > 0 ? zar(d.price) : '', goingText(d.going)].filter(Boolean).join(' · '))}</span></div>
         <span class="chip ${esc(d.tone)}">${esc(d.places)}</span>
-      </li>`).join('')}</ul></section>` : `<section><h2>Dates</h2><p>We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></section>`
+      </li>`).join('')}</ul></div></section>` : `<section class="bg-a"><div class="wrap"><h2>Dates</h2><p class="intro-text">We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></div></section>`
+    const pic = (file, alt) => `<div class="polaroid"><img src="/${file}" alt="${alt}" loading="lazy" /></div>`
     main.innerHTML = `
-      <div class="pricebar"><div><div class="pprice big">${priceHtml(p)}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div>
-      ${p.about ? `<section><h2>About</h2>${rich(p.about)}</section>` : ''}
-      ${p.for_whom ? `<section><h2>Who it is for</h2>${rich(p.for_whom)}</section>` : ''}
-      ${p.included ? `<section><h2>What is included</h2>${bullets(p.included)}</section>` : ''}
-      ${dates}
-      <section class="ask"><div><h2>Questions, or need to hire equipment?</h2><p class="note">Send us a message. For hire, tell us your skill level and weight so we bring the right gear.</p></div><a class="cta secondary" href="https://wa.me/27792708597?text=${encodeURIComponent(`Hi Grant, I have a question about ${p.name} with Birdmen.`)}" target="_blank" rel="noopener">Message us</a></section>
+      <div class="wrap"><div class="pricebar"><div><div class="pprice big">${priceHtml(p)}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div></div>
+      ${p.about ? `<section class="bg-a no-border"><div class="wrap about"><h2>About</h2>${rich(p.about)}</div></section>
+      <div class="polaroid-row bg-a" style="margin:0; padding-top:0;">${pic('polaroid-sir-lowrys-pass-paragliding.jpg', "Flying Sir Lowry's Pass")}${pic('polaroid-hout-bay-paragliding-cape-town.jpg', 'Flying over Hout Bay')}${pic('polaroid-noordhoek-peak-paragliding-cape-town.jpg', 'Flying Noordhoek Peak')}</div>` : ''}
+      ${p.included || p.for_whom ? `<section class="bg-b"><div class="wrap two-col">
+        ${p.included ? `<div><h3>Included</h3><ul class="included">${p.included.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        <div>${p.for_whom ? `<h3>Who it is for</h3>${rich(p.for_whom)}` : ''}${pic('polaroid-desert-paragliding-retrieve.jpg', 'Birdmen pilots on retrieve')}</div>
+      </div></section>` : ''}
+      <section class="bg-a"><div class="wrap"><h2>Meet your guides</h2><div class="guides">
+        <div class="guide-card"><img src="/grant-bio.webp" alt="Grant Smith" loading="lazy" /><h3>Grant Smith</h3><p class="role">Birdmen Instructor, Guide &amp; Coach</p><p class="bio">Grant realised his childhood dream of flying when he got his licence through Birdmen in 2008. Today Grant is dedicated to paragliding mastery and flow coaching, holding multiple site records including the longest foot-launched flight on an EN B glider in South Africa, and is one of only a handful of pilots to have flown over 200km in the Western Cape. But for Grant, the true goal isn't to achieve but to learn, grow, and fly in flow.</p></div>
+        <div class="guide-card"><img src="/wj-bio.jpg" alt="WJ de Vries" loading="lazy" /><h3>WJ de Vries</h3><p class="role">Birdmen Guide &amp; Coach</p><p class="bio">WJ's love for flying began with kites and parafoils as a kid, then skydiving &mdash; until mentorship from Birdmen introduced him to paragliding, where he found more joy in the canopy ride than the freefall. With over 11,700km and 950 flying hours, WJ holds the African XC distance record using 3 turnpoints at 276km, and coaches pilots on building confidence and making sound flying decisions.</p></div>
+      </div></div></section>
+      ${dates.replace('class="bg-a"', 'class="bg-b"')}
+      <div class="wrap">
+      <section class="ask"><div><h2>Questions, or need to hire equipment?</h2><p class="note">Send us a message. For hire, tell us your skill level and weight so we bring the right gear.</p></div><a class="cta secondary" href="https://wa.me/27792708597?text=${encodeURIComponent(`Hi Grant, I have a question about ${p.name} with Birdmen.`)}" target="_blank" rel="noopener">Message us</a></section></div>
       <div class="cta-band"><a class="cta" href="${apply}">${esc(button)}</a><p class="links-row"><a href="/birdmen-programmes">See all programmes</a></p></div>`
   }).catch(() => { main.innerHTML = '<p>This page did not load. Please reload, or <a href="/birdmen-programmes">see all programmes</a>.</p>' })
 </script>
