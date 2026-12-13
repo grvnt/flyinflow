@@ -19,8 +19,8 @@
     },
     {
       "source": "/birdmen-intake",
-      "destination": "/fly-with-birdmen",
-      "permanent": true
+      "destination": "/birdmen-programmes",
+      "permanent": false
     },
     {
       "source": "/birdmen-guiding",
@@ -29,6 +29,11 @@
     },
     {
       "source": "/birdmen-packages",
+      "destination": "/birdmen-programmes",
+      "permanent": false
+    },
+    {
+      "source": "/fly-with-birdmen",
       "destination": "/birdmen-programmes",
       "permanent": false
     }

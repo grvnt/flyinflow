@@ -79,7 +79,7 @@
     statusLine.textContent = all.length ? '' : 'No programmes are listed right now. Please check back soon.'
   }
   filters.addEventListener('click', (e) => { const b = e.target.closest('button[data-kind]'); if (b) { kind = b.dataset.kind; draw() } })
-  loadProgrammes().then((list) => { all = list; draw() }).catch(() => { statusLine.innerHTML = 'The programmes did not load. Please reload the page, or <a href="/fly-with-birdmen">apply here</a>.' })
+  loadProgrammes().then((list) => { all = list; draw() }).catch(() => { statusLine.innerHTML = 'The programmes did not load. Please reload the page, or <a href="/book/apply">apply here</a>.' })
 </script>
 </body>
 </html>
