@@ -57,7 +57,7 @@
         <p class="pline">${esc(p.tagline)}</p>
         ${going ? `<p class="pgoing">${esc(going)}</p>` : ''}
         <div class="pfoot">
-          <div class="pprice">${esc(priceText(p))}</div>
+          <div class="pprice">${priceHtml(p)}</div>
           <div class="pbtns"><a class="cta secondary" href="${page}">Details</a><a class="cta" href="${esc(applyUrl(p))}">${esc(mainButton(p))}</a></div>
         </div>
       </div>

@@ -15,6 +15,10 @@ function dateRange(a, b) {
   return `${ad} ${MONTHS[am - 1]} ${ay} – ${bd} ${MONTHS[bm - 1]} ${by}`
 }
 const priceText = (p) => (p.price_from == null ? 'Price on request' : `${p.dates.length > 1 || p.per_day ? 'From ' : ''}${zar(p.price_from)}${p.per_day ? ' a day' : ''}`)
+// Two prices when local pilots pay less: one line each. Otherwise the single price line.
+const priceHtml = (p) => (p.price_local_from == null || p.price_from == null
+  ? esc(priceText(p))
+  : `<span class="ptwo"><span>${esc(zar(p.price_local_from))}${p.per_day ? ' a day' : ''} <small>local pilots</small></span><span>${esc(zar(p.price_from))}${p.per_day ? ' a day' : ''} <small>visiting pilots</small></span></span>`)
 const applyUrl = (p) => `${BOOK}/apply?for=${encodeURIComponent(p.name)}`
 const photo = (p) => (/^https:\/\/\S+$/.test(p.photo_url) ? p.photo_url : '/birdmen-day-trips-hero.jpg')
 const goingText = (n) => (n > 0 ? `${n} pilot${n === 1 ? '' : 's'} going` : '')

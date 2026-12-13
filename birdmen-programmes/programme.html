@@ -48,7 +48,7 @@
         <span class="chip ${esc(d.tone)}">${esc(d.places)}</span>
       </li>`).join('')}</ul></section>` : `<section><h2>Dates</h2><p>We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></section>`
     main.innerHTML = `
-      <div class="pricebar"><div><div class="pprice big">${esc(priceText(p))}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div>
+      <div class="pricebar"><div><div class="pprice big">${priceHtml(p)}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div>
       ${p.about ? `<section><h2>About</h2>${rich(p.about)}</section>` : ''}
       ${p.for_whom ? `<section><h2>Who it is for</h2>${rich(p.for_whom)}</section>` : ''}
       ${p.included ? `<section><h2>What is included</h2>${bullets(p.included)}</section>` : ''}
