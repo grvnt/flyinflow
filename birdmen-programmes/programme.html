@@ -54,19 +54,26 @@
         <span class="chip ${esc(d.tone)}">${esc(d.places)}</span>
       </li>`).join('')}</ul></div></section>` : `<section class="bg-a"><div class="wrap"><h2>Dates</h2><p class="intro-text">We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></div></section>`
     const both = p.slug === 'day-guiding' // Day Guiding is run by two guides; the Flow programmes by one
-    const pic = (file, alt) => `<div class="polaroid"><img src="/${file}" alt="${alt}" loading="lazy" /></div>`
+    const pic = (file, alt) => `<div class="polaroid"><img src="${/^https:/.test(file) ? esc(file) : '/' + file}" alt="${alt}" loading="lazy" /></div>`
+    const safe = (u) => (/^https:\/\/\S+$/.test(u || '') ? u : '')
+    const own = (p.photos || []).map(safe).filter(Boolean).slice(0, 4)
+    const row = own.length ? own.map((u) => pic(u, esc(p.name))).join('') : pic('polaroid-sir-lowrys-pass-paragliding.jpg', "Flying Sir Lowry's Pass") + pic('polaroid-hout-bay-paragliding-cape-town.jpg', 'Flying over Hout Bay') + pic('polaroid-noordhoek-peak-paragliding-cape-town.jpg', 'Flying Noordhoek Peak')
+    const video = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}|player\.vimeo\.com\/video\/\d+)$/.test(p.video || '') ? `<div class="video"><iframe src="${esc(p.video)}" title="${esc(p.name)} video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ''
+    const lines = (text) => String(text || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')
+    const chosen = (p.guides || []).filter((g) => g && g.name)
+    const guideCards = chosen.map((g) => `<div class="guide-card">${safe(g.photo_url) ? `<img src="${esc(g.photo_url)}" alt="${esc(g.name)}" loading="lazy" />` : ''}<h3>${esc(g.name)}</h3>${g.role ? `<p class="role">${esc(g.role)}</p>` : ''}${g.bio ? `<p class="bio">${esc(g.bio).replace(/\n+/g, '<br><br>')}</p>` : ''}</div>`).join('')
     main.innerHTML = `
       <div class="wrap"><div class="pricebar"><div><div class="pprice big">${priceHtml(p)}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div></div>
-      ${p.about ? `<section class="bg-a no-border"><div class="wrap about"><h2>About</h2>${rich(p.about)}</div></section>
-      <div class="polaroid-row bg-a" style="margin:0; padding-top:0;">${pic('polaroid-sir-lowrys-pass-paragliding.jpg', "Flying Sir Lowry's Pass")}${pic('polaroid-hout-bay-paragliding-cape-town.jpg', 'Flying over Hout Bay')}${pic('polaroid-noordhoek-peak-paragliding-cape-town.jpg', 'Flying Noordhoek Peak')}</div>` : ''}
+      ${p.about ? `<section class="bg-a no-border"><div class="wrap about"><h2>About</h2>${rich(p.about)}${video}</div></section>
+      <div class="polaroid-row bg-a" style="margin:0; padding-top:0;">${row}</div>` : ''}
       ${p.included || p.for_whom ? `<section class="bg-b"><div class="wrap two-col">
-        ${p.included ? `<div><h3>Included</h3><ul class="included">${p.included.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-        <div>${p.for_whom ? `<h3>Who it is for</h3>${rich(p.for_whom)}` : ''}${pic('polaroid-desert-paragliding-retrieve.jpg', 'Birdmen pilots on retrieve')}</div>
+        ${p.included ? `<div><h3>Included</h3><ul class="included">${lines(p.included)}</ul></div>` : ''}
+        <div>${p.not_included ? `<h3>Not included</h3><ul class="excluded">${lines(p.not_included)}</ul>` : ''}${p.for_whom ? `<h3${p.not_included ? ' style="margin-top:28px"' : ''}>Who it is for</h3>${rich(p.for_whom)}` : ''}${pic('polaroid-desert-paragliding-retrieve.jpg', 'Birdmen pilots on retrieve')}</div>
       </div></section>` : ''}
-      <section class="bg-a"><div class="wrap"><h2>${both ? 'Meet your guides' : 'Meet your guide'}</h2><div class="guides${both ? '' : ' one'}">
+      ${chosen.length ? `<section class="bg-a"><div class="wrap"><h2>${chosen.length > 1 ? 'Meet your guides' : 'Meet your guide'}</h2><div class="guides${chosen.length === 1 ? ' one' : ''}">${guideCards}</div></div></section>` : `<section class="bg-a"><div class="wrap"><h2>${both ? 'Meet your guides' : 'Meet your guide'}</h2><div class="guides${both ? '' : ' one'}">
         <div class="guide-card"><img src="/grant-bio.webp" alt="Grant Smith" loading="lazy" /><h3>Grant Smith</h3><p class="role">Birdmen Instructor, Guide &amp; Coach</p><p class="bio">Grant realised his childhood dream of flying when he got his licence through Birdmen in 2008. Today Grant is dedicated to paragliding mastery and flow coaching, holding multiple site records including the longest foot-launched flight on an EN B glider in South Africa, and is one of only a handful of pilots to have flown over 200km in the Western Cape. But for Grant, the true goal isn't to achieve but to learn, grow, and fly in flow.</p></div>
         ${both ? `<div class="guide-card"><img src="/wj-bio.jpg" alt="WJ de Vries" loading="lazy" /><h3>WJ de Vries</h3><p class="role">Birdmen Guide &amp; Coach</p><p class="bio">WJ's love for flying began with kites and parafoils as a kid, then skydiving &mdash; until mentorship from Birdmen introduced him to paragliding, where he found more joy in the canopy ride than the freefall. With over 11,700km and 950 flying hours, WJ holds the African XC distance record using 3 turnpoints at 276km, and coaches pilots on building confidence and making sound flying decisions.</p></div>` : ''}
-      </div></div></section>
+      </div></div></section>`}
       ${dates.replace('class="bg-a"', 'class="bg-b"')}
       <div class="wrap">
       <section class="ask"><div><h2>Questions, or need to hire equipment?</h2><p class="note">Send us a message. For hire, tell us your skill level and weight so we bring the right gear.</p></div><a class="cta secondary" href="https://wa.me/27792708597?text=${encodeURIComponent(`Hi Grant, I have a question about ${p.name} with Birdmen.`)}" target="_blank" rel="noopener">Message us</a></section></div>
