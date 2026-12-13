@@ -303,3 +303,12 @@ a.cta.secondary:hover { border-color: var(--sunset); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* footer and policy pages */
+.site-foot { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 56px; padding: 28px 0 40px; }
+.site-foot p { font-size: 0.9rem; color: #a9afba; margin: 0 0 6px; }
+.site-foot strong { color: #d7d2c8; }
+.policy { padding-top: 28px; }
+.policy h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.policy li { color: #cfd3da; padding: 3px 0; }
+.policy .note { font-size: 0.85rem; color: #8d94a1; margin-top: 32px; }
