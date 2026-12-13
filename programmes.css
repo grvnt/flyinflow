@@ -44,5 +44,7 @@
 .hero p.lede { text-align: left; max-width: 640px; }
 .ptwo { display: flex; gap: 22px; }
 .ptwo > span { display: grid; gap: 1px; }
-.ptwo b { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+.ptwo b { font-size: 0.82rem; font-weight: 600; line-height: 1.25; letter-spacing: 0; }
+.ptwo > span + span b { color: var(--text-dim); }
+.pprice.big .ptwo b { font-size: 0.92rem; }
 .ptwo small { font-size: 0.72rem; font-weight: 400; color: var(--text-dim); }
