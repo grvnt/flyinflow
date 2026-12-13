@@ -19,7 +19,7 @@ const priceText = (p) => (p.price_from == null ? 'Price on request' : `${p.dates
 const priceHtml = (p) => {
   if (p.price_local_from == null || p.price_from == null) return esc(priceText(p))
   // The full price first; the lower price for pilots with a local licence second.
-  return `<span class="ptwo"><span><b>${esc(zar(p.price_from))}</b><small>Price${p.per_day ? ', a day' : ''}</small></span><span><b>${esc(zar(p.price_local_from))}</b><small>Local discount</small></span></span>`
+  return `<span class="ptwo"><span><b>${esc(zar(p.price_from))}</b>${p.per_day ? ' <small>(a day)</small>' : ''}</span><span><b>${esc(zar(p.price_local_from))}</b> <small>(local discount)</small></span></span>`
 }
 const applyUrl = (p) => `${BOOK}/apply?for=${encodeURIComponent(p.name)}`
 const photo = (p) => (/^https:\/\/\S+$/.test(p.photo_url) ? p.photo_url : '/birdmen-day-trips-hero.jpg')
