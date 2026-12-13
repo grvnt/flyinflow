@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Programme | Birdmen Paragliding</title>
+<meta property="og:site_name" content="Birdmen Paragliding" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/programmes.css" />
+</head>
+<body>
+  <section class="hero hero-photo" id="hero" style="border-top:none;">
+    <div class="wrap">
+      <div class="site-nav">
+        <a href="/"><img class="logo" src="/birdmen-logo.png" alt="Birdmen Paragliding" /></a>
+        <nav class="site-nav-links">
+          <a href="/birdmen-programmes">All programmes</a>
+          <a href="https://app.flyinflow.com/book/welcome">Existing application</a>
+        </nav>
+      </div>
+      <p class="eyebrow" id="kind"></p>
+      <h1 id="name">&nbsp;</h1>
+      <p class="lede" id="line"></p>
+    </div>
+  </section>
+
+  <main class="wrap detail" id="main"><p class="note" role="status">Loading…</p></main>
+
+<script src="/programmes.js"></script>
+<script>
+  const slug = new URLSearchParams(location.search).get('slug') || location.pathname.split('/').filter(Boolean).pop()
+  const main = document.getElementById('main')
+  loadProgrammes().then((list) => {
+    const p = list.find((x) => x.slug === slug)
+    if (!p) { main.innerHTML = '<p>We could not find that programme. <a href="/birdmen-programmes">See all programmes</a>.</p>'; return }
+    document.title = `${p.name} | Birdmen Paragliding`
+    document.getElementById('hero').style.backgroundImage = `url('${photo(p)}')`
+    document.getElementById('kind').textContent = p.kind
+    document.getElementById('name').textContent = p.name
+    document.getElementById('line').textContent = p.tagline
+    const button = mainButton(p), apply = esc(applyUrl(p))
+    const dates = p.dates.length ? `<section><h2>Upcoming dates</h2><ul class="dates">${p.dates.map((d) => `<li>
+        <div><strong>${esc(dateRange(d.start_date, d.end_date))}</strong><span class="note">${esc([d.name, d.price > 0 ? zar(d.price) : '', goingText(d.going)].filter(Boolean).join(' · '))}</span></div>
+        <span class="chip ${esc(d.tone)}">${esc(d.places)}</span>
+      </li>`).join('')}</ul></section>` : `<section><h2>Dates</h2><p>We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></section>`
+    main.innerHTML = `
+      <div class="pricebar"><div><div class="pprice big">${esc(priceText(p))}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div>
+      ${p.about ? `<section><h2>About</h2>${rich(p.about)}</section>` : ''}
+      ${p.for_whom ? `<section><h2>Who it is for</h2>${rich(p.for_whom)}</section>` : ''}
+      ${p.included ? `<section><h2>What is included</h2>${bullets(p.included)}</section>` : ''}
+      ${dates}
+      <section class="ask"><div><h2>Questions, or need to hire equipment?</h2><p class="note">Send us a message. For hire, tell us your skill level and weight so we bring the right gear.</p></div><a class="cta secondary" href="https://wa.me/27792708597?text=${encodeURIComponent(`Hi Grant, I have a question about ${p.name} with Birdmen.`)}" target="_blank" rel="noopener">Message us</a></section>
+      <div class="cta-band"><a class="cta" href="${apply}">${esc(button)}</a><p class="links-row"><a href="/birdmen-programmes">See all programmes</a></p></div>`
+  }).catch(() => { main.innerHTML = '<p>This page did not load. Please reload, or <a href="/birdmen-programmes">see all programmes</a>.</p>' })
+</script>
+</body>
+</html>

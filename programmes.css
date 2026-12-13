@@ -1,0 +1,43 @@
+/* The programmes grid and the page for one programme. Colours and type come from styles.css. */
+.wrap.wide { max-width: 1160px; }
+.hero h1 { text-align: left; }
+.grid-page { padding-top: 8px; padding-bottom: 88px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.fbtn { font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--text); background: var(--bg-raised); border: 1px solid var(--line); border-radius: 999px; padding: 7px 15px; cursor: pointer; }
+.fbtn span { color: var(--text-dim); font-weight: 400; }
+.fbtn:hover { border-color: var(--sunset); }
+.fbtn.on { background: var(--sunset); border-color: var(--sunset); color: #1a0f08; }
+.fbtn.on span { color: #1a0f08; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.pcard { display: flex; flex-direction: column; background: var(--bg-raised); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.pphoto { display: block; position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center; }
+.chip { display: inline-block; font-size: 0.68rem; font-weight: 700; border-radius: 5px; padding: 3px 9px; white-space: nowrap; }
+.pphoto .chip { position: absolute; top: 10px; right: 10px; }
+.chip.good { background: #10301f; color: #5fd896; }
+.chip.warn { background: #33270d; color: #f6c14b; }
+.chip.bad { background: #351616; color: #f58686; }
+.pbody { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 16px; }
+.pwhen { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky); }
+.pcard h2 { margin: 0; font-size: 1.05rem; line-height: 1.25; text-align: left; }
+.pcard h2 a { color: var(--text); text-decoration: none; }
+.pcard h2 a:hover { color: var(--sunset); }
+.pline { margin: 0; font-size: 0.8rem; line-height: 1.5; color: #d7d2c8; }
+.pgoing { margin: 0; font-size: 0.72rem; color: var(--text-dim); }
+.pfoot { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
+.pprice { font-weight: 700; font-size: 0.92rem; }
+.pprice.big { font-size: 1.3rem; }
+.pbtns { display: flex; gap: 8px; }
+.pbtns a.cta { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.72rem; white-space: nowrap; }
+.detail { padding-top: 8px; padding-bottom: 40px; }
+.detail h2 { text-align: left; margin: 36px 0 10px; }
+.detail ul { padding-left: 1.1em; }
+.detail li { margin: 4px 0; }
+.pricebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; background: var(--bg-raised); border: 1px solid var(--line); border-radius: 10px; }
+.pricebar a.cta { padding: 12px 28px; font-size: 0.9rem; }
+.dates { list-style: none; padding: 0 !important; margin: 0; border-top: 1px solid var(--line); }
+.dates li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; margin: 0; border-bottom: 1px solid var(--line); }
+.dates li .note { display: block; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 40px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; }
+.ask h2 { margin: 0 0 4px; font-size: 1rem; }
+.ask .note { margin: 0; max-width: 46ch; }
+.ask a.cta { padding: 12px 24px; font-size: 0.85rem; }

@@ -1,0 +1,43 @@
+// Reads the public programmes list from FlowDeck and helps the two programme pages draw it.
+// The list holds only what staff chose to show: text, photos, public dates, prices and counts of places.
+const FEED = 'https://uhfcvyfvmxjykbvlefbp.supabase.co/functions/v1/programmes'
+const BOOK = 'https://app.flyinflow.com/book'
+
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const zar = (n) => 'R ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+// '2027-01-17' and '2027-01-23' become '17–23 Jan 2027'. Plain text maths, so no time zone can shift the day.
+function dateRange(a, b) {
+  const [ay, am, ad] = a.split('-').map(Number), [by, bm, bd] = b.split('-').map(Number)
+  if (a === b) return `${ad} ${MONTHS[am - 1]} ${ay}`
+  if (ay === by && am === bm) return `${ad}–${bd} ${MONTHS[am - 1]} ${ay}`
+  if (ay === by) return `${ad} ${MONTHS[am - 1]} – ${bd} ${MONTHS[bm - 1]} ${ay}`
+  return `${ad} ${MONTHS[am - 1]} ${ay} – ${bd} ${MONTHS[bm - 1]} ${by}`
+}
+const priceText = (p) => (p.price_from == null ? 'Price on request' : `${p.dates.length > 1 || p.per_day ? 'From ' : ''}${zar(p.price_from)}${p.per_day ? ' a day' : ''}`)
+const applyUrl = (p) => `${BOOK}/apply?for=${encodeURIComponent(p.name)}`
+const photo = (p) => (/^https:\/\/\S+$/.test(p.photo_url) ? p.photo_url : '/birdmen-day-trips-hero.jpg')
+const goingText = (n) => (n > 0 ? `${n} pilot${n === 1 ? '' : 's'} going` : '')
+// What the main button says: a full next date means the waitlist, no dates means "Interested".
+const mainButton = (p) => (!p.dates.length ? 'Interested' : p.dates.every((d) => d.full) ? 'Join the waitlist' : 'Apply')
+
+// Simple formatting for the long text: empty line = new paragraph, "- " lines = a list, **bold**, [words](https://link).
+function inline(t) {
+  return esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+}
+function rich(text) {
+  return String(text ?? '').split(/\n\s*\n/).map((block) => {
+    const lines = block.split('\n').filter((l) => l.trim())
+    if (!lines.length) return ''
+    if (lines.every((l) => /^[-*•]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^[-*•]\s+/, ''))}</li>`).join('')}</ul>`
+    // Lines inside one paragraph are joined: pasted text often arrives wrapped mid-sentence.
+    return `<p>${lines.map((l) => inline(l.trim())).join(' ')}</p>`
+  }).join('')
+}
+const bullets = (text) => `<ul>${String(text ?? '').split('\n').map((l) => l.replace(/^[-*•]\s+/, '').trim()).filter(Boolean).map((l) => `<li>${inline(l)}</li>`).join('')}</ul>`
+
+async function loadProgrammes() {
+  const res = await fetch(FEED)
+  if (!res.ok) throw new Error('The list did not load')
+  return (await res.json()).programmes ?? []
+}

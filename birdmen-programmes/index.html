@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Programmes | Birdmen Paragliding</title>
+<meta name="description" content="Guiding, camps, courses and coaching for paraglider pilots in the Western Cape. See dates and places, and apply in two minutes." />
+<meta property="og:site_name" content="Birdmen Paragliding" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://flyinflow.com/birdmen-programmes" />
+<meta property="og:title" content="Programmes | Birdmen Paragliding" />
+<meta property="og:description" content="Guiding, camps, courses and coaching for paraglider pilots in the Western Cape." />
+<meta property="og:image" content="https://flyinflow.com/birdmen-day-trips-hero.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/programmes.css" />
+</head>
+<body>
+  <section class="hero hero-photo" style="border-top:none; background-image:url('/birdmen-day-trips-hero.jpg');">
+    <div class="wrap wide">
+      <div class="site-nav">
+        <a href="/"><img class="logo" src="/birdmen-logo.png" alt="Birdmen Paragliding" /></a>
+        <nav class="site-nav-links">
+          <a href="/birdmen-programmes" class="active">Programmes</a>
+          <a href="https://app.flyinflow.com/book/welcome">Existing application</a>
+        </nav>
+      </div>
+      <h1>Fly with us</h1>
+      <p class="lede">Guiding, camps, courses and coaching in the Western Cape. Pick one and apply in two minutes.</p>
+    </div>
+  </section>
+
+  <main class="wrap wide grid-page">
+    <div class="filters" id="filters" role="group" aria-label="Show a kind of programme"></div>
+    <p class="note" id="status" role="status">Loading programmes…</p>
+    <div class="pgrid" id="grid"></div>
+  </main>
+
+<script src="/programmes.js"></script>
+<script>
+  let all = [], kind = ''
+  const grid = document.getElementById('grid'), filters = document.getElementById('filters'), statusLine = document.getElementById('status')
+  function card(p) {
+    const next = p.dates[0], more = p.dates.length - 1
+    const when = next ? dateRange(next.start_date, next.end_date) + (more > 0 ? ` · ${more} more date${more === 1 ? '' : 's'}` : '') : 'Dates to suit you'
+    const chip = next ? `<span class="chip ${esc(next.tone)}">${esc(next.places)}</span>` : ''
+    const going = next ? goingText(next.going) : ''
+    const page = `/birdmen-programmes/${encodeURIComponent(p.slug)}`
+    return `<article class="pcard">
+      <a class="pphoto" href="${page}" style="background-image:url('${esc(photo(p))}')" aria-label="${esc(p.name)}">${chip}</a>
+      <div class="pbody">
+        <div class="pwhen">${esc(when)}</div>
+        <h2><a href="${page}">${esc(p.name)}</a></h2>
+        <p class="pline">${esc(p.tagline)}</p>
+        ${going ? `<p class="pgoing">${esc(going)}</p>` : ''}
+        <div class="pfoot">
+          <div class="pprice">${esc(priceText(p))}</div>
+          <div class="pbtns"><a class="cta secondary" href="${page}">Details</a><a class="cta" href="${esc(applyUrl(p))}">${esc(mainButton(p))}</a></div>
+        </div>
+      </div>
+    </article>`
+  }
+  function draw() {
+    const kinds = [...new Set(all.map((p) => p.kind).filter(Boolean))]
+    filters.innerHTML = kinds.length > 1 ? [['', 'All', all.length], ...kinds.map((k) => [k, k, all.filter((p) => p.kind === k).length])]
+      .map(([value, label, n]) => `<button type="button" class="fbtn${kind === value ? ' on' : ''}" data-kind="${esc(value)}" aria-pressed="${kind === value}">${esc(label)} <span>${n}</span></button>`).join('') : ''
+    const shown = all.filter((p) => !kind || p.kind === kind)
+    grid.innerHTML = shown.map(card).join('')
+    statusLine.textContent = all.length ? '' : 'No programmes are listed right now. Please check back soon.'
+  }
+  filters.addEventListener('click', (e) => { const b = e.target.closest('button[data-kind]'); if (b) { kind = b.dataset.kind; draw() } })
+  loadProgrammes().then((list) => { all = list; draw() }).catch(() => { statusLine.innerHTML = 'The programmes did not load. Please reload the page, or <a href="/fly-with-birdmen">apply here</a>.' })
+</script>
+</body>
+</html>

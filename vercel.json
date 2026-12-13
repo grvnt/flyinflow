@@ -22,5 +22,11 @@
       "destination": "/fly-with-birdmen",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/birdmen-programmes/:slug",
+      "destination": "/birdmen-programmes/programme"
+    }
   ]
 }
