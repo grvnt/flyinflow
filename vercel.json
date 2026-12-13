@@ -37,6 +37,22 @@
     {
       "source": "/birdmen-programmes/:slug",
       "destination": "/birdmen-programmes/programme"
+    },
+    {
+      "source": "/book/:path*",
+      "destination": "https://app.flyinflow.com/book/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://app.flyinflow.com/assets/:path*"
+    },
+    {
+      "source": "/bird.png",
+      "destination": "https://app.flyinflow.com/bird.png"
+    },
+    {
+      "source": "/hero-flying.jpg",
+      "destination": "https://app.flyinflow.com/hero-flying.jpg"
     }
   ]
 }
