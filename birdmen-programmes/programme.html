@@ -53,6 +53,7 @@
         <div><strong>${esc(dateRange(d.start_date, d.end_date))}</strong><span class="note">${esc([d.name, d.price > 0 ? zar(d.price) : '', goingText(d.going)].filter(Boolean).join(' · '))}</span></div>
         <span class="chip ${esc(d.tone)}">${esc(d.places)}</span>
       </li>`).join('')}</ul></div></section>` : `<section class="bg-a"><div class="wrap"><h2>Dates</h2><p class="intro-text">We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></div></section>`
+    const both = p.slug === 'day-guiding' // Day Guiding is run by two guides; the Flow programmes by one
     const pic = (file, alt) => `<div class="polaroid"><img src="/${file}" alt="${alt}" loading="lazy" /></div>`
     main.innerHTML = `
       <div class="wrap"><div class="pricebar"><div><div class="pprice big">${priceHtml(p)}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div></div>
@@ -62,9 +63,9 @@
         ${p.included ? `<div><h3>Included</h3><ul class="included">${p.included.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         <div>${p.for_whom ? `<h3>Who it is for</h3>${rich(p.for_whom)}` : ''}${pic('polaroid-desert-paragliding-retrieve.jpg', 'Birdmen pilots on retrieve')}</div>
       </div></section>` : ''}
-      <section class="bg-a"><div class="wrap"><h2>Meet your guides</h2><div class="guides">
+      <section class="bg-a"><div class="wrap"><h2>${both ? 'Meet your guides' : 'Meet your guide'}</h2><div class="guides${both ? '' : ' one'}">
         <div class="guide-card"><img src="/grant-bio.webp" alt="Grant Smith" loading="lazy" /><h3>Grant Smith</h3><p class="role">Birdmen Instructor, Guide &amp; Coach</p><p class="bio">Grant realised his childhood dream of flying when he got his licence through Birdmen in 2008. Today Grant is dedicated to paragliding mastery and flow coaching, holding multiple site records including the longest foot-launched flight on an EN B glider in South Africa, and is one of only a handful of pilots to have flown over 200km in the Western Cape. But for Grant, the true goal isn't to achieve but to learn, grow, and fly in flow.</p></div>
-        <div class="guide-card"><img src="/wj-bio.jpg" alt="WJ de Vries" loading="lazy" /><h3>WJ de Vries</h3><p class="role">Birdmen Guide &amp; Coach</p><p class="bio">WJ's love for flying began with kites and parafoils as a kid, then skydiving &mdash; until mentorship from Birdmen introduced him to paragliding, where he found more joy in the canopy ride than the freefall. With over 11,700km and 950 flying hours, WJ holds the African XC distance record using 3 turnpoints at 276km, and coaches pilots on building confidence and making sound flying decisions.</p></div>
+        ${both ? `<div class="guide-card"><img src="/wj-bio.jpg" alt="WJ de Vries" loading="lazy" /><h3>WJ de Vries</h3><p class="role">Birdmen Guide &amp; Coach</p><p class="bio">WJ's love for flying began with kites and parafoils as a kid, then skydiving &mdash; until mentorship from Birdmen introduced him to paragliding, where he found more joy in the canopy ride than the freefall. With over 11,700km and 950 flying hours, WJ holds the African XC distance record using 3 turnpoints at 276km, and coaches pilots on building confidence and making sound flying decisions.</p></div>` : ''}
       </div></div></section>
       ${dates.replace('class="bg-a"', 'class="bg-b"')}
       <div class="wrap">

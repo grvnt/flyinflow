@@ -54,3 +54,4 @@
 .detail-bands .about p { text-align: left; }
 .detail-bands .two-col h3 { margin-top: 0; }
 .detail-bands .ask { margin-top: 40px; }
+.guides.one { grid-template-columns: 1fr; max-width: 420px; }
