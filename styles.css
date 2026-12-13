@@ -306,7 +306,7 @@ a.cta.secondary:hover { border-color: var(--sunset); }
 
 /* footer and policy pages */
 .site-foot { margin-top: 48px; padding: 18px 0 28px; text-align: center; }
-.site-foot p { font-size: 0.78rem; color: #6f7684; margin: 0; }
+.site-foot p { font-size: 0.78rem; color: #6f7684; margin: 0 0 4px; }
 .site-foot a { color: #8d94a1; text-decoration: none; }
 .site-foot a:hover { color: #cfd3da; text-decoration: underline; }
 .policy { padding-top: 28px; }
