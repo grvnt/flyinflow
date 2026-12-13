@@ -44,7 +44,7 @@
     const p = list.find((x) => x.slug === slug)
     if (!p) { main.innerHTML = '<div class="wrap"><p>We could not find that programme. <a href="/birdmen-programmes">See all programmes</a>.</p></div>'; return }
     document.title = `${p.name} | Birdmen Paragliding`
-    document.getElementById('hero').style.backgroundImage = `url('${photo(p)}')`
+    document.getElementById('hero').style.backgroundImage = `url('${photo(p, innerWidth > 800 ? 'l' : 'm')}')`
     document.getElementById('kind').textContent = p.kind
     document.getElementById('name').textContent = p.name
     document.getElementById('line').textContent = p.tagline
@@ -54,14 +54,14 @@
         <span class="chip ${esc(d.tone)}">${esc(d.places)}</span>
       </li>`).join('')}</ul></div></section>` : `<section class="bg-a"><div class="wrap"><h2>Dates</h2><p class="intro-text">We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></div></section>`
     const both = p.slug === 'day-guiding' // Day Guiding is run by two guides; the Flow programmes by one
-    const pic = (file, alt) => `<div class="polaroid"><img src="${/^https:/.test(file) ? esc(file) : '/' + file}" alt="${alt}" loading="lazy" /></div>`
+    const pic = (file, alt) => `<div class="polaroid"><img src="${/^https:/.test(file) ? esc(sized(file, 's')) : '/' + file}" alt="${alt}" loading="lazy" /></div>`
     const safe = (u) => (/^https:\/\/\S+$/.test(u || '') ? u : '')
     const own = (p.photos || []).map(safe).filter(Boolean).slice(0, 4)
     const row = own.length ? own.map((u) => pic(u, esc(p.name))).join('') : pic('polaroid-sir-lowrys-pass-paragliding.jpg', "Flying Sir Lowry's Pass") + pic('polaroid-hout-bay-paragliding-cape-town.jpg', 'Flying over Hout Bay') + pic('polaroid-noordhoek-peak-paragliding-cape-town.jpg', 'Flying Noordhoek Peak')
     const video = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}|player\.vimeo\.com\/video\/\d+)$/.test(p.video || '') ? `<div class="video"><iframe src="${esc(p.video)}" title="${esc(p.name)} video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ''
     const lines = (text) => String(text || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')
     const chosen = (p.guides || []).filter((g) => g && g.name)
-    const guideCards = chosen.map((g) => `<div class="guide-card">${safe(g.photo_url) ? `<img src="${esc(g.photo_url)}" alt="${esc(g.name)}" loading="lazy" />` : ''}<h3>${esc(g.name)}</h3>${g.role ? `<p class="role">${esc(g.role)}</p>` : ''}${g.bio ? `<p class="bio">${esc(g.bio).replace(/\n+/g, '<br><br>')}</p>` : ''}</div>`).join('')
+    const guideCards = chosen.map((g) => `<div class="guide-card">${safe(g.photo_url) ? `<img src="${esc(sized(g.photo_url, 's'))}" alt="${esc(g.name)}" loading="lazy" />` : ''}<h3>${esc(g.name)}</h3>${g.role ? `<p class="role">${esc(g.role)}</p>` : ''}${g.bio ? `<p class="bio">${esc(g.bio).replace(/\n+/g, '<br><br>')}</p>` : ''}</div>`).join('')
     main.innerHTML = `
       <div class="wrap"><div class="pricebar"><div><div class="pprice big">${priceHtml(p)}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div></div>
       ${p.about ? `<section class="bg-a no-border"><div class="wrap about"><h2>About</h2>${rich(p.about)}${video}</div></section>

@@ -22,7 +22,10 @@ const priceHtml = (p) => {
   return `<span class="ptwo"><span><b>${esc(zar(p.price_from))}</b>${p.per_day ? ' <small>(a day)</small>' : ''}</span><span><b>${esc(zar(p.price_local_from))}</b> <small>(local discount)</small></span></span>`
 }
 const applyUrl = (p) => `${BOOK}/apply?for=${encodeURIComponent(p.name)}`
-const photo = (p) => (/^https:\/\/\S+$/.test(p.photo_url) ? p.photo_url : '/birdmen-day-trips-hero.jpg')
+// A photo from the media library comes in three sizes: -s (480 px), -m (1100 px) and -l (2000 px wide).
+const SIZED = /-(?:s|m|l)\.(webp|jpg)$/
+const sized = (url, size) => (SIZED.test(url) ? url.replace(SIZED, `-${size}.$1`) : url)
+const photo = (p, size = 'm') => (/^https:\/\/\S+$/.test(p.photo_url) ? sized(p.photo_url, size) : '/birdmen-day-trips-hero.jpg')
 const goingText = (n) => (n > 0 ? `${n} pilot${n === 1 ? '' : 's'} going` : '')
 // What the main button says: a full next date means the waitlist, no dates means "Interested".
 const mainButton = (p) => (!p.dates.length ? 'Interested' : p.dates.every((d) => d.full) ? 'Join the waitlist' : 'Apply')
