@@ -1,7 +1,7 @@
 // Reads the public programmes list from FlowDeck and helps the two programme pages draw it.
 // The list holds only what staff chose to show: text, photos, public dates, prices and counts of places.
 const FEED = 'https://uhfcvyfvmxjykbvlefbp.supabase.co/functions/v1/programmes'
-const BOOK = 'https://app.flyinflow.com/book'
+const BOOK = '/book'
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const zar = (n) => 'R ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
