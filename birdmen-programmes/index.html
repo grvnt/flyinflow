@@ -81,7 +81,10 @@
   }
   function draw() {
     const kinds = [...new Set(all.map((p) => p.kind).filter(Boolean))]
-    filters.innerHTML = kinds.length > 1 ? [['', 'All', all.length], ...kinds.map((k) => [k, k, all.filter((p) => p.kind === k).length])]
+    // The filter row is switched off while there are only a few programmes. Set to true to bring it back.
+    const SHOW_FILTERS = false
+    filters.hidden = !SHOW_FILTERS
+    filters.innerHTML = SHOW_FILTERS && kinds.length > 1 ? [['', 'All', all.length], ...kinds.map((k) => [k, k, all.filter((p) => p.kind === k).length])]
       .map(([value, label, n]) => `<button type="button" class="fbtn${kind === value ? ' on' : ''}" data-kind="${esc(value)}" aria-pressed="${kind === value}">${esc(label)} <span>${n}</span></button>`).join('') : ''
     const shown = all.filter((p) => !kind || p.kind === kind)
     grid.innerHTML = shown.map(card).join('')
