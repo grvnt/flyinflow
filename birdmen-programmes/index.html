@@ -41,7 +41,8 @@
 </div></footer>
 <script src="/programmes.js"></script>
 <script>
-  new IntersectionObserver(([e]) => document.getElementById('bar').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector('.hero.short .hero-body'));
+  const showBar = () => document.getElementById('bar').classList.toggle('show', document.querySelector('.hero.short .hero-body').getBoundingClientRect().bottom < 0)
+  addEventListener('scroll', showBar, { passive: true }); showBar();
   // The hero photo moves at a quarter of the scroll speed. Off on phones and for people who ask for less motion.
   (() => {
     const photo = document.querySelector('.hero.short .hero-photo'), ok = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)')

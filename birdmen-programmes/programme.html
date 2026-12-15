@@ -78,7 +78,8 @@
     offer.hidden = false
     const bar = document.getElementById('bar')
     bar.innerHTML = `<div class="wrap"><span class="bn">${esc(p.name)}</span><span class="measure">${p.price_from == null ? 'Price on request' : esc(zar(p.price_from)) + (p.per_day ? ' a day' : '')}</span><a class="btn" href="${apply}">${esc(label)}</a></div>`
-    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.getElementById('offer'))
+    const showBar = () => bar.classList.toggle('show', offer.getBoundingClientRect().bottom < 0)
+    addEventListener('scroll', showBar, { passive: true }); showBar()
 
     const facts = [
       p.per_day ? ['By the day', 'Book one day or several', 'sun'] : p.days > 1 ? [`${p.days} days`, 'Length of the trip', 'days'] : null,
