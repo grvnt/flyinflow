@@ -313,3 +313,16 @@ a.cta.secondary:hover { border-color: var(--sunset); }
 .policy h2 { font-size: 1.15rem; margin: 28px 0 8px; }
 .policy li { color: #cfd3da; padding: 3px 0; }
 .policy .note { font-size: 0.85rem; color: #8d94a1; margin-top: 32px; }
+
+/* Home page: what is sold, in plain HTML so it reads without scripts. */
+.offer { padding: 56px 0 64px; }
+.offer h2 { margin: 0 0 10px; font-size: 1.5rem; }
+.offer-lede { margin: 0 0 24px; max-width: 640px; color: var(--text-dim); line-height: 1.6; }
+.offer-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.offer-list a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-raised); color: inherit; text-decoration: none; }
+.offer-list a:hover { border-color: var(--accent, #ff8a4c); }
+.offer-list strong { font-size: 1rem; }
+.offer-list span { font-size: 0.85rem; line-height: 1.5; color: var(--text-dim); }
+.offer-list em { margin-top: auto; font-style: normal; font-weight: 700; font-size: 0.9rem; }
+.offer-note { margin: 22px 0 0; max-width: 720px; font-size: 0.82rem; line-height: 1.6; color: var(--text-dim); }
+.offer-note a { color: inherit; }
