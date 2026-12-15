@@ -41,7 +41,7 @@
 </div></footer>
 <script src="/programmes.js"></script>
 <script>
-  const showBar = () => document.getElementById('bar').classList.toggle('show', document.querySelector('.hero.short .hero-body').getBoundingClientRect().bottom < 0)
+  const showBar = () => document.getElementById('bar').classList.toggle('show', document.querySelector('.hero.short .nav').getBoundingClientRect().bottom < 0)
   addEventListener('scroll', showBar, { passive: true }); showBar();
   // The hero photo moves at a quarter of the scroll speed. Off on phones and for people who ask for less motion.
   (() => {
