@@ -27,6 +27,7 @@
   </nav>
   <div class="hero-body wrap"><div><h1>Flow with Birdmen</h1><p>Paragliding guiding, camps, courses and coaching in the Western Cape.</p></div></div>
 </header>
+<div class="bar" id="bar"><div class="wrap"><a class="bn" href="/birdmen-programmes">Flow with Birdmen</a><a class="bl" href="/book/welcome">Existing application</a><a class="btn" href="/book/apply">Apply now</a></div></div>
 <main>
   <div class="wrap">
     <div class="filters" id="filters" role="group" aria-label="Show a kind of programme"></div>
@@ -40,6 +41,7 @@
 </div></footer>
 <script src="/programmes.js"></script>
 <script>
+  new IntersectionObserver(([e]) => document.getElementById('bar').classList.toggle('show', !e.isIntersecting)).observe(document.querySelector('.hero.short .hero-body'));
   // The hero photo moves at a quarter of the scroll speed. Off on phones and for people who ask for less motion.
   (() => {
     const photo = document.querySelector('.hero.short .hero-photo'), ok = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)')
