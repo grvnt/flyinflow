@@ -95,7 +95,7 @@
     const count = (v) => { const k = kind; kind = v; const n = all.filter(fits).length; kind = k; return n }
     filters.innerHTML = show ? options.map(([value, label]) => `<button type="button" class="fbtn${kind === value ? ' on' : ''}" data-kind="${esc(value)}" aria-pressed="${kind === value}">${esc(label)} <span class="measure">${count(value)}</span></button>`).join('') : ''
     const shown = all.filter(fits)
-    grid.className = 'pcs' + (all.length >= FILTERS_FROM ? ' many' : '')
+    grid.className = 'pcs many'
     grid.innerHTML = shown.map(card).join('')
     statusLine.textContent = all.length ? (shown.length ? '' : 'Nothing matches that choice right now.') : 'No programmes are listed right now. Please check back soon.'
   }
