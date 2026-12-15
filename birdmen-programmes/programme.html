@@ -4,81 +4,111 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Programme | Birdmen Paragliding</title>
+<meta name="description" content="Paragliding guiding, camps and coaching in the Western Cape with Fly In Flow and Birdmen Paragliding." />
 <meta property="og:site_name" content="Birdmen Paragliding" />
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
-<link rel="stylesheet" href="/styles.css" />
-<link rel="stylesheet" href="/programmes.css" />
+<link rel="stylesheet" href="/programme.css" />
 </head>
 <body>
-  <section class="hero hero-photo" id="hero" style="border-top:none;">
-    <div class="wrap">
-      <div class="site-nav">
-        <a href="/"><img class="logo" src="/birdmen-logo.png" alt="Birdmen Paragliding" /></a>
-        <nav class="site-nav-links">
-          <a href="/birdmen-programmes">All programmes</a>
-          <a href="/book/welcome">Existing application</a>
-        </nav>
-      </div>
-      <p class="eyebrow" id="kind"></p>
-      <h1 id="name">&nbsp;</h1>
-      <p class="lede" id="line"></p>
-    </div>
-  </section>
+<header class="hero">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <nav class="nav wrap" aria-label="Main">
+    <a href="/"><img src="/birdmen-logo.png" alt="Birdmen Paragliding" /></a>
+    <ul><li><a href="/birdmen-programmes">All programmes</a></li><li><a href="/book/welcome">Existing application</a></li></ul>
+  </nav>
+  <div class="hero-body wrap">
+    <div><h1 id="name">&nbsp;</h1><p id="line"></p></div>
+    <div class="offer" id="offer" hidden></div>
+  </div>
+</header>
 
-  <main class="detail-bands" id="main"><div class="wrap"><p class="note" role="status">Loading…</p></div></main>
+<main id="main"><div class="wrap msg"><p role="status">Loading…</p></div></main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <p>Fly In Flow is run by Fly100, in partnership with Birdmen Paragliding</p>
-      <p><a href="/contact">Contact</a> · <a href="/refunds">Refunds</a> · <a href="/privacy">Privacy</a></p>
-    </div>
-  </footer>
+<footer><div class="wrap">
+  <span>Fly In Flow is run by Fly100, in partnership with Birdmen Paragliding</span>
+  <ul><li><a href="/contact">Contact</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li></ul>
+</div></footer>
 <script src="/programmes.js"></script>
 <script>
   const slug = new URLSearchParams(location.search).get('slug') || location.pathname.split('/').filter(Boolean).pop()
   const main = document.getElementById('main')
+  const safe = (u) => (/^https:\/\/\S+$/.test(u || '') ? u : '')
+  const lines = (text) => String(text || '').split('\n').map((x) => x.replace(/^[-*•]\s+/, '').trim()).filter(Boolean).map((x) => `<li>${inline(x)}</li>`).join('')
+  // The long text, one ruled row for each paragraph. A paragraph that opens with **a bold title** shows that title on the left.
+  function rows(text) {
+    return String(text || '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((b) => {
+      const m = /^\*\*([^*]+)\*\*[:.]?\s*([\s\S]+)$/.exec(b)
+      return m ? `<li><h3>${esc(m[1])}</h3><div>${rich(m[2])}</div></li>` : `<li class="plain"><div>${rich(b)}</div></li>`
+    }).join('')
+  }
+  // One block for each place on a date, filled for each confirmed pilot.
+  function seats(d) {
+    const cap = Number(d.capacity) || 0, n = Math.min(Number(d.going) || 0, cap)
+    return cap > 0 && cap <= 12 ? `<span class="seats" aria-hidden="true">${Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>` : ''
+  }
   loadProgrammes().then((list) => {
     const p = list.find((x) => x.slug === slug)
-    if (!p) { main.innerHTML = '<div class="wrap"><p>We could not find that programme. <a href="/birdmen-programmes">See all programmes</a>.</p></div>'; return }
+    if (!p) { main.innerHTML = '<div class="wrap msg"><p>We could not find that programme. <a href="/birdmen-programmes">See all programmes</a>.</p></div>'; return }
     document.title = `${p.name} | Birdmen Paragliding`
-    document.getElementById('hero').style.backgroundImage = `url('${photo(p, innerWidth > 800 ? 'l' : 'm')}')`
-    document.getElementById('kind').textContent = p.kind
+    document.getElementById('heroPhoto').style.backgroundImage = `url('${photo(p, innerWidth > 800 ? 'l' : 'm')}')`
     document.getElementById('name').textContent = p.name
     document.getElementById('line').textContent = p.tagline
-    const button = mainButton(p), apply = esc(applyUrl(p))
-    const dates = p.dates.length ? `<section class="bg-a"><div class="wrap"><h2>Upcoming dates</h2><ul class="dates">${p.dates.map((d) => `<li>
-        <div><strong>${esc(dateRange(d.start_date, d.end_date))}</strong><span class="note">${esc([d.name, d.price > 0 ? zar(d.price) : '', goingText(d.going)].filter(Boolean).join(' · '))}</span></div>
-        <span class="chip ${esc(d.tone)}">${esc(d.places)}</span>
-      </li>`).join('')}</ul></div></section>` : `<section class="bg-a"><div class="wrap"><h2>Dates</h2><p class="intro-text">We plan this around you and the weather. Tell us you are interested and we will be in touch.</p></div></section>`
-    const both = p.slug === 'day-guiding' // Day Guiding is run by two guides; the Flow programmes by one
-    const pic = (file, alt) => `<div class="polaroid"><img src="${/^https:/.test(file) ? esc(sized(file, 's')) : '/' + file}" alt="${alt}" loading="lazy" /></div>`
-    const safe = (u) => (/^https:\/\/\S+$/.test(u || '') ? u : '')
-    const own = (p.photos || []).map(safe).filter(Boolean).slice(0, 4)
-    const row = own.length ? own.map((u) => pic(u, esc(p.name))).join('') : pic('polaroid-sir-lowrys-pass-paragliding.jpg', "Flying Sir Lowry's Pass") + pic('polaroid-hout-bay-paragliding-cape-town.jpg', 'Flying over Hout Bay') + pic('polaroid-noordhoek-peak-paragliding-cape-town.jpg', 'Flying Noordhoek Peak')
+    const button = mainButton(p), apply = esc(applyUrl(p)), next = p.dates[0]
+    const label = button === 'Interested' ? 'Tell us you are interested' : button
+    const money = (n) => `<dd class="measure">${esc(zar(n))}</dd>`
+    const per = p.per_day ? 'Per pilot, a day' : p.dates.length > 1 ? 'Per pilot, from' : 'Per pilot'
+    const offer = document.getElementById('offer')
+    offer.innerHTML = `${p.price_from == null ? '<p class="only">Price on request</p>' : `<dl><div><dt>${per}</dt>${money(p.price_from)}</div>${p.price_local_from != null ? `<div><dt>With a local licence</dt>${money(p.price_local_from)}</div>` : ''}</dl>`}
+      <a class="btn" href="${apply}">${esc(label)}</a>
+      <p>${next ? `Next date: ${esc(dateWords(next.start_date, next.end_date))}.` : 'We plan the dates around you and the weather.'}</p>`
+    offer.hidden = false
+
+    const facts = [
+      p.per_day ? ['By the day', 'Book one day or several'] : p.days > 1 ? [`${p.days} days`, 'Length of the trip'] : null,
+      p.group > 0 ? [p.group === 1 ? '1 pilot' : `Up to ${p.group} pilots`, p.group === 1 ? 'One to one with your coach' : 'In one group'] : null,
+      next ? [dateWords(next.start_date, next.end_date), p.dates.length > 1 ? `Next date, ${p.dates.length - 1} more below` : 'Next date'] : ['Dates on request', 'Planned around you and the weather'],
+      next ? [next.places, 'On the next date'] : null,
+    ].filter(Boolean)
+    const own = (p.photos || []).map(safe).filter(Boolean).slice(0, 3)
+    const shots = own.length ? own.map((u, i) => `<img src="${esc(sized(u, i === 0 ? 'l' : 'm'))}" alt="${esc(p.name)}" loading="lazy" />`)
+      : ['polaroid-sir-lowrys-pass-paragliding.jpg|Flying Sir Lowry’s Pass', 'polaroid-hout-bay-paragliding-cape-town.jpg|Flying over Hout Bay', 'polaroid-noordhoek-peak-paragliding-cape-town.jpg|Flying Noordhoek Peak'].map((x) => `<img src="/${x.split('|')[0]}" alt="${x.split('|')[1]}" loading="lazy" />`)
     const video = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}|player\.vimeo\.com\/video\/\d+)$/.test(p.video || '') ? `<div class="video"><iframe src="${esc(p.video)}" title="${esc(p.name)} video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ''
-    const lines = (text) => String(text || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')
+    const both = p.slug === 'day-guiding' // Day Guiding is run by two guides; the Flow programmes by one
+    const guide = (img, name, role, bio) => `<div class="guide">${img ? `<img src="${img}" alt="${esc(name)}" loading="lazy" />` : '<div></div>'}<div><h2>${esc(name)}</h2>${role ? `<p class="role">${esc(role)}</p>` : ''}${bio ? `<div class="bio rich">${bio}</div>` : ''}</div></div>`
     const chosen = (p.guides || []).filter((g) => g && g.name)
-    const guideCards = chosen.map((g) => `<div class="guide-card">${safe(g.photo_url) ? `<img src="${esc(sized(g.photo_url, 's'))}" alt="${esc(g.name)}" loading="lazy" />` : ''}<h3>${esc(g.name)}</h3>${g.role ? `<p class="role">${esc(g.role)}</p>` : ''}${g.bio ? `<p class="bio">${esc(g.bio).replace(/\n+/g, '<br><br>')}</p>` : ''}</div>`).join('')
+    const guides = chosen.length ? chosen.map((g) => guide(safe(g.photo_url) ? esc(sized(g.photo_url, 'm')) : '', g.name, g.role, g.bio ? rich(g.bio) : '')).join('')
+      : guide('/grant-bio.webp', 'Grant Smith', 'Birdmen instructor, guide and coach', `<p>Grant realised his childhood dream of flying when he got his licence through Birdmen in 2008. Today Grant is dedicated to paragliding mastery and flow coaching, holding multiple site records including the longest foot-launched flight on an EN B glider in South Africa, and is one of only a handful of pilots to have flown over 200km in the Western Cape. But for Grant, the true goal isn’t to achieve but to learn, grow, and fly in flow.</p>`) + (both ? guide('/wj-bio.jpg', 'WJ de Vries', 'Birdmen guide and coach', `<p>WJ’s love for flying began with kites and parafoils as a kid, then skydiving, until mentorship from Birdmen introduced him to paragliding, where he found more joy in the canopy ride than the freefall. With over 11,700km and 950 flying hours, WJ holds the African XC distance record using 3 turnpoints at 276km, and coaches pilots on building confidence and making sound flying decisions.</p>`) : '')
+    const dates = p.dates.length ? `<ul class="datelist">${p.dates.map((d) => `<li>
+        <span class="measure when">${esc(dateWords(d.start_date, d.end_date))}</span>
+        <span>${esc(d.name)}</span>
+        <span class="measure">${d.price > 0 ? esc(zar(d.price)) : ''}</span>
+        <span>${seats(d)}<span class="small ${d.full ? 'muted' : ''}">${esc(d.places)}</span></span>
+      </li>`).join('')}</ul>` : ''
     main.innerHTML = `
-      <div class="wrap"><div class="pricebar"><div><div class="pprice big">${priceHtml(p)}</div></div><a class="cta" href="${apply}">${esc(button)}</a></div></div>
-      ${p.about ? `<section class="bg-a no-border"><div class="wrap about"><h2>About</h2>${rich(p.about)}${video}</div></section>
-      <div class="polaroid-row bg-a" style="margin:0; padding-top:0;">${row}</div>` : ''}
-      ${p.included || p.for_whom ? `<section class="bg-b"><div class="wrap two-col">
-        ${p.included ? `<div><h3>Included</h3><ul class="included">${lines(p.included)}</ul></div>` : ''}
-        <div>${p.not_included ? `<h3>Not included</h3><ul class="excluded">${lines(p.not_included)}</ul>` : ''}${p.for_whom ? `<h3${p.not_included ? ' style="margin-top:28px"' : ''}>Who it is for</h3>${rich(p.for_whom)}` : ''}${pic('polaroid-desert-paragliding-retrieve.jpg', 'Birdmen pilots on retrieve')}</div>
-      </div></section>` : ''}
-      ${chosen.length ? `<section class="bg-a"><div class="wrap"><h2>${chosen.length > 1 ? 'Meet your guides' : 'Meet your guide'}</h2><div class="guides${chosen.length === 1 ? ' one' : ''}">${guideCards}</div></div></section>` : `<section class="bg-a"><div class="wrap"><h2>${both ? 'Meet your guides' : 'Meet your guide'}</h2><div class="guides${both ? '' : ' one'}">
-        <div class="guide-card"><img src="/grant-bio.webp" alt="Grant Smith" loading="lazy" /><h3>Grant Smith</h3><p class="role">Birdmen Instructor, Guide &amp; Coach</p><p class="bio">Grant realised his childhood dream of flying when he got his licence through Birdmen in 2008. Today Grant is dedicated to paragliding mastery and flow coaching, holding multiple site records including the longest foot-launched flight on an EN B glider in South Africa, and is one of only a handful of pilots to have flown over 200km in the Western Cape. But for Grant, the true goal isn't to achieve but to learn, grow, and fly in flow.</p></div>
-        ${both ? `<div class="guide-card"><img src="/wj-bio.jpg" alt="WJ de Vries" loading="lazy" /><h3>WJ de Vries</h3><p class="role">Birdmen Guide &amp; Coach</p><p class="bio">WJ's love for flying began with kites and parafoils as a kid, then skydiving &mdash; until mentorship from Birdmen introduced him to paragliding, where he found more joy in the canopy ride than the freefall. With over 11,700km and 950 flying hours, WJ holds the African XC distance record using 3 turnpoints at 276km, and coaches pilots on building confidence and making sound flying decisions.</p></div>` : ''}
-      </div></div></section>`}
-      ${dates.replace('class="bg-a"', 'class="bg-b"')}
-      <div class="wrap">
-      <section class="ask"><div><h2>Questions, or need to hire equipment?</h2><p class="note">Send us a message. For hire, tell us your skill level and weight so we bring the right gear.</p></div><a class="cta secondary" href="https://wa.me/27792708597?text=${encodeURIComponent(`Hi Grant, I have a question about ${p.name} with Birdmen.`)}" target="_blank" rel="noopener">Message us</a></section></div>
-      <div class="cta-band"><a class="cta" href="${apply}">${esc(button)}</a><p class="links-row"><a href="/birdmen-programmes">See all programmes</a></p></div>`
-  }).catch(() => { main.innerHTML = '<p>This page did not load. Please reload, or <a href="/birdmen-programmes">see all programmes</a>.</p>' })
+      ${facts.length > 1 ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b]) => `<li><strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
+      ${p.about ? `<section><div class="wrap days"><div><h2>About ${esc(p.name)}</h2></div><ol class="timetable">${rows(p.about)}</ol></div>${video ? `<div class="wrap">${video}</div>` : ''}</section>` : ''}
+      <section><div class="wrap photos n${shots.length}">${shots.join('')}</div></section>
+      ${p.included || p.not_included ? `<section><div class="wrap"><h2>What the price covers</h2><div class="price ${p.included && p.not_included ? 'two' : 'one'}">
+        ${p.included ? `<div><h3>Included</h3><ul>${lines(p.included)}</ul></div>` : ''}
+        ${p.not_included ? `<div><h3>Not included</h3><ul>${lines(p.not_included)}</ul></div>` : ''}
+      </div></div></section>` : ''}
+      ${p.for_whom ? `<section><div class="wrap who"><div><h2>Who it is for</h2></div><div class="rest rich">${rich(p.for_whom)}</div></div></section>` : ''}
+      <section><div class="wrap guides">${guides}</div></section>
+      <section class="close"><div class="wrap">
+        ${dates ? `<h2>Upcoming dates</h2>${dates}` : ''}
+        <div class="band"${dates ? ' data-after' : ''}>
+          <div><h2>${dates ? 'Questions, or need to hire equipment?' : 'Dates to suit you and the weather'}</h2>
+          <p>${dates ? '' : 'Tell us you are interested and we will be in touch. '}Need to hire equipment? Send a message with your skill level and weight so we bring the right gear.</p></div>
+          <div class="acts"><a class="btn" href="${apply}">${esc(label)}</a>
+          <a class="link" href="https://wa.me/27792708597?text=${encodeURIComponent(`Hi Grant, I have a question about ${p.name} with Birdmen.`)}" target="_blank" rel="noopener">Send us a message</a>
+          <a class="link" href="/birdmen-programmes">See all programmes</a></div>
+        </div>
+      </div></section>`
+  }).catch(() => { main.innerHTML = '<div class="wrap msg"><p>This page did not load. Please reload, or <a href="/birdmen-programmes">see all programmes</a>.</p></div>' })
 </script>
 </body>
 </html>

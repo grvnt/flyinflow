@@ -14,6 +14,14 @@ function dateRange(a, b) {
   if (ay === by) return `${ad} ${MONTHS[am - 1]} – ${bd} ${MONTHS[bm - 1]} ${ay}`
   return `${ad} ${MONTHS[am - 1]} ${ay} – ${bd} ${MONTHS[bm - 1]} ${by}`
 }
+// The same range in words, with no dash: '17 to 23 Jan 2027'.
+function dateWords(a, b) {
+  const [ay, am, ad] = a.split('-').map(Number), [by, bm, bd] = b.split('-').map(Number)
+  if (a === b) return `${ad} ${MONTHS[am - 1]} ${ay}`
+  if (ay === by && am === bm) return `${ad} to ${bd} ${MONTHS[am - 1]} ${ay}`
+  if (ay === by) return `${ad} ${MONTHS[am - 1]} to ${bd} ${MONTHS[bm - 1]} ${ay}`
+  return `${ad} ${MONTHS[am - 1]} ${ay} to ${bd} ${MONTHS[bm - 1]} ${by}`
+}
 const priceText = (p) => (p.price_from == null ? 'Price on request' : `${p.dates.length > 1 || p.per_day ? 'From ' : ''}${zar(p.price_from)}${p.per_day ? ' a day' : ''}`)
 // Two prices when local pilots pay less: side by side, each with a small label under it. Otherwise the single price line.
 const priceHtml = (p) => {
