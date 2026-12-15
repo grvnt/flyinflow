@@ -51,7 +51,9 @@
   const grid = document.getElementById('grid'), filters = document.getElementById('filters'), statusLine = document.getElementById('status')
   function card(p) {
     const next = p.dates[0], more = p.dates.length - 1
-    const when = next ? dateRange(next.start_date, next.end_date) + (more > 0 ? ` · ${more} more date${more === 1 ? '' : 's'}` : '') : 'Dates to suit you'
+    const when = next ? dateRange(next.start_date, next.end_date) + (more > 0 ? ` · ${more} more date${more === 1 ? '' : 's'}` : '') : 'Dates on request'
+    // How long it is and how many pilots, when staff have set them.
+    const facts = [p.per_day ? 'Booked by the day' : p.days > 1 ? `${p.days} days` : '', p.group > 0 ? `Up to ${p.group} pilots` : ''].filter(Boolean).join(' · ')
     const chip = next ? `<span class="chip ${esc(next.tone)}">${esc(next.places)}</span>` : ''
     const going = next ? goingText(next.going) : ''
     const page = `/birdmen-programmes/${encodeURIComponent(p.slug)}`
@@ -61,6 +63,7 @@
         <div class="pwhen">${esc(when)}</div>
         <h2><a href="${page}">${esc(p.name)}</a></h2>
         <p class="pline">${esc(p.tagline)}</p>
+        ${facts ? `<p class="pfacts">${esc(facts)}</p>` : ''}
         ${going ? `<p class="pgoing">${esc(going)}</p>` : ''}
         <div class="pfoot">
           <div class="pprice">${priceHtml(p)}</div>
