@@ -40,6 +40,16 @@
 </div></footer>
 <script src="/programmes.js"></script>
 <script>
+  // The hero photo moves at a quarter of the scroll speed. Off on phones and for people who ask for less motion.
+  (() => {
+    const photo = document.querySelector('.hero.short .hero-photo'), ok = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)')
+    let waiting = false
+    const move = () => { waiting = false; photo.style.transform = ok.matches && scrollY < innerHeight ? `translate3d(0, ${Math.round(scrollY * 0.25)}px, 0)` : '' }
+    addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(move) } }, { passive: true })
+    ok.addEventListener('change', move)
+  })()
+</script>
+<script>
   let all = [], kind = ''
   const grid = document.getElementById('grid'), filters = document.getElementById('filters'), statusLine = document.getElementById('status')
   // Confirmed pilots as a bar: one block for each place on the trip, filled for each pilot going.

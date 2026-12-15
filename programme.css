@@ -251,3 +251,7 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 /* list page: hero text centred; the logo and menu stay where they are */
 .hero.short .hero-body { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 .hero.short .hero-body p { margin-left: auto; margin-right: auto; }
+/* list page hero: show the top of the photo so the glider is in view, and let the photo drift slower than the page */
+.hero.short { overflow: hidden; }
+.hero.short .hero-photo { background-position: center 12%; }
+@media (min-width: 861px) { .hero.short { min-height: 78svh; } .hero.short .hero-photo { inset: -8% 0 -22% 0; will-change: transform; } }
