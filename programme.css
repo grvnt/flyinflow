@@ -266,3 +266,8 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 .pc-body { padding: var(--space-6); }
 .pcs.many .pc-body { padding: var(--space-4) var(--space-4) var(--space-6); }
 .pcs.many { gap: var(--space-8) var(--space-4); }
+/* home page: the hero fills the first screen; one line and one button */
+.home .hero.short .hero-photo { background-position: center 40%; }
+.home .hero-body p { max-width: 38ch; }
+.home .hero-body .btn { margin-top: var(--space-8); }
+@media (min-width: 861px) { .home .hero.short { min-height: 88svh; } }
