@@ -259,3 +259,5 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 .bar .bl { font-size: var(--text-small); font-weight: 500; text-decoration: none; white-space: nowrap; }
 .bar .bl:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 860px) { .bar .bl { margin-right: auto; } }
+/* phones: the bar sits at the top edge, the same as on a computer */
+@media (max-width: 860px) { .bar { top: 0; bottom: auto; border-top: 0; border-bottom: 1px solid var(--color-line); transform: translateY(-100%); } .bar.show { transform: none; } .bar .wrap { height: 60px; } }
