@@ -24,6 +24,11 @@
 .pline { margin: 0; font-size: 0.8rem; line-height: 1.5; color: #d7d2c8; }
 .pgoing { margin: 0; font-size: 0.72rem; color: var(--text-dim); }
 .pfacts { margin: 0; font-size: 0.72rem; letter-spacing: 0.02em; color: var(--text-dim); }
+.pbar { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; }
+.pbar .blocks { display: flex; gap: 3px; flex: 0 0 auto; }
+.pbar .blocks i { width: 18px; height: 7px; border-radius: 2px; background: #2a3140; }
+.pbar .blocks i.on { background: #5fd896; }
+.pbar .n { font-size: 0.72rem; color: #5fd896; font-weight: 600; }
 .pfoot { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
 .pprice { font-weight: 700; font-size: 0.92rem; }
 .pprice.big { font-size: 1.3rem; }

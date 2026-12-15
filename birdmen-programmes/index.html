@@ -49,6 +49,13 @@
 <script>
   let all = [], kind = ''
   const grid = document.getElementById('grid'), filters = document.getElementById('filters'), statusLine = document.getElementById('status')
+  // Confirmed pilots as a bar: one block for each place on the trip, filled for each pilot going.
+  function goingBar(d) {
+    const cap = Number(d.capacity) || 0, n = Math.min(d.going, cap || d.going)
+    if (cap < 1 || cap > 12) return `<p class="pgoing">${esc(goingText(d.going))}</p>`
+    const blocks = Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')
+    return `<div class="pbar" role="img" aria-label="${n} of ${cap} places taken"><span class="blocks">${blocks}</span><span class="n">${n} of ${cap} pilots going</span></div>`
+  }
   function card(p) {
     const next = p.dates[0], more = p.dates.length - 1
     const when = next ? dateRange(next.start_date, next.end_date) + (more > 0 ? ` · ${more} more date${more === 1 ? '' : 's'}` : '') : 'Dates on request'
@@ -64,7 +71,7 @@
         <h2><a href="${page}">${esc(p.name)}</a></h2>
         <p class="pline">${esc(p.tagline)}</p>
         ${facts ? `<p class="pfacts">${esc(facts)}</p>` : ''}
-        ${going ? `<p class="pgoing">${esc(going)}</p>` : ''}
+        ${going ? goingBar(next) : ''}
         <div class="pfoot">
           <div class="pprice">${priceHtml(p)}</div>
           <div class="pbtns"><a class="cta secondary" href="${page}">Details</a><a class="cta" href="${esc(applyUrl(p))}">${esc(mainButton(p))}</a></div>
