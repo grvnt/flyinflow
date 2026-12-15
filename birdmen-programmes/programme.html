@@ -26,6 +26,7 @@
   </div>
 </header>
 
+<div class="bar" id="bar"></div>
 <main id="main"><div class="wrap msg"><p role="status">Loading…</p></div></main>
 
 <footer><div class="wrap">
@@ -50,6 +51,15 @@
     const cap = Number(d.capacity) || 0, n = Math.min(Number(d.going) || 0, cap)
     return cap > 0 && cap <= 12 ? `<span class="seats" aria-hidden="true">${Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>` : ''
   }
+  const ICON = { days: '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>', group: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.800c1.700.900 2.700 2.600 3 5.200"/>', next: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>', seat: '<circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.800 2.800L16 9.500"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/>' }
+  const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`
+  // The shape of a cross-country flight: launch, climb in a thermal, glide, climb again, land.
+  const FLIGHT = `<figure class="flight"><svg viewBox="0 0 420 260" role="img" aria-label="Drawing of a cross-country flight: launch from a ridge, climb, glide, climb again and land">
+    <path class="land" d="M0 236h420M0 236l34-58 22-14 26 30 38 20 54 12 60-6 46 10 60-4 80 10"/>
+    <path class="air" d="M56 164l10-14-12-12 14-12-12-13 14-12-12-13 14-12-10-12 96 76 10-14-12-12 14-13-12-12 14-13-12-12 14-13-10-11 118 152"/>
+    <circle class="dot" cx="56" cy="164" r="4"/><circle class="dot" cx="358" cy="226" r="4"/>
+    <text x="68" y="186">Launch</text><text x="84" y="40">Climb</text><text x="118" y="104">Glide</text><text x="262" y="34">Climb again</text><text x="322" y="212" text-anchor="end">Land</text>
+  </svg></figure>`
   loadProgrammes().then((list) => {
     const p = list.find((x) => x.slug === slug)
     if (!p) { main.innerHTML = '<div class="wrap msg"><p>We could not find that programme. <a href="/birdmen-programmes">See all programmes</a>.</p></div>'; return }
@@ -66,12 +76,15 @@
       <a class="btn" href="${apply}">${esc(label)}</a>
       <p>${next ? `Next date: ${esc(dateWords(next.start_date, next.end_date))}.` : 'We plan the dates around you and the weather.'}</p>`
     offer.hidden = false
+    const bar = document.getElementById('bar')
+    bar.innerHTML = `<div class="wrap"><span class="bn">${esc(p.name)}</span><span class="measure">${p.price_from == null ? 'Price on request' : esc(zar(p.price_from)) + (p.per_day ? ' a day' : '')}</span><a class="btn" href="${apply}">${esc(label)}</a></div>`
+    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting)).observe(document.getElementById('offer'))
 
     const facts = [
-      p.per_day ? ['By the day', 'Book one day or several'] : p.days > 1 ? [`${p.days} days`, 'Length of the trip'] : null,
-      p.group > 0 ? [p.group === 1 ? '1 pilot' : `Up to ${p.group} pilots`, p.group === 1 ? 'One to one with your coach' : 'In one group'] : null,
-      next ? [dateWords(next.start_date, next.end_date), p.dates.length > 1 ? `Next date, ${p.dates.length - 1} more below` : 'Next date'] : ['Dates on request', 'Planned around you and the weather'],
-      next ? [next.places, 'On the next date'] : null,
+      p.per_day ? ['By the day', 'Book one day or several', 'sun'] : p.days > 1 ? [`${p.days} days`, 'Length of the trip', 'days'] : null,
+      p.group > 0 ? [p.group === 1 ? '1 pilot' : `Up to ${p.group} pilots`, p.group === 1 ? 'One to one with your coach' : 'In one group', 'group'] : null,
+      next ? [dateWords(next.start_date, next.end_date), p.dates.length > 1 ? `Next date, ${p.dates.length - 1} more below` : 'Next date', 'next'] : ['Dates on request', 'Planned around you and the weather', 'next'],
+      next ? [next.places, 'On the next date', 'seat'] : null,
     ].filter(Boolean)
     const own = (p.photos || []).map(safe).filter(Boolean).slice(0, 3)
     const shots = own.length ? own.map((u, i) => `<img src="${esc(sized(u, i === 0 ? 'l' : 'm'))}" alt="${esc(p.name)}" loading="lazy" />`)
@@ -89,14 +102,14 @@
         <span>${seats(d)}<span class="small ${d.full ? 'muted' : ''}">${esc(d.places)}</span></span>
       </li>`).join('')}</ul>` : ''
     main.innerHTML = `
-      ${facts.length > 1 ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b]) => `<li><strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
-      ${p.about ? `<section><div class="wrap days"><div><h2>About ${esc(p.name)}</h2></div><ol class="timetable">${rows(p.about)}</ol></div>${video ? `<div class="wrap">${video}</div>` : ''}</section>` : ''}
+      ${facts.length > 1 ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b, k]) => `<li>${icon(k)}<strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
+      ${p.about ? `<section><div class="wrap days"><div class="stick"><h2>About ${esc(p.name)}</h2>${FLIGHT}</div><ol class="timetable">${rows(p.about)}</ol></div>${video ? `<div class="wrap">${video}</div>` : ''}</section>` : ''}
       <section><div class="wrap photos n${shots.length}">${shots.join('')}</div></section>
-      ${p.included || p.not_included ? `<section><div class="wrap"><h2>What the price covers</h2><div class="price ${p.included && p.not_included ? 'two' : 'one'}">
-        ${p.included ? `<div><h3>Included</h3><ul>${lines(p.included)}</ul></div>` : ''}
-        ${p.not_included ? `<div><h3>Not included</h3><ul>${lines(p.not_included)}</ul></div>` : ''}
+      ${p.included || p.not_included || p.for_whom ? `<section><div class="wrap"><h2>What you get</h2><div class="price cols${[p.included, p.not_included, p.for_whom].filter(Boolean).length}">
+        ${p.included ? `<div><h3>Included</h3><ul class="yes">${lines(p.included)}</ul></div>` : ''}
+        ${p.not_included ? `<div><h3>Not included</h3><ul class="no">${lines(p.not_included)}</ul></div>` : ''}
+        ${p.for_whom ? `<div class="stay"><h3>Who it is for</h3><div class="rich">${rich(p.for_whom)}</div></div>` : ''}
       </div></div></section>` : ''}
-      ${p.for_whom ? `<section><div class="wrap who"><div><h2>Who it is for</h2></div><div class="rest rich">${rich(p.for_whom)}</div></div></section>` : ''}
       <section><div class="wrap guides">${guides}</div></section>
       <section class="close"><div class="wrap">
         ${dates ? `<h2>Upcoming dates</h2>${dates}` : ''}

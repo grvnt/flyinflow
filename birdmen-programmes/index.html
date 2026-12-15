@@ -11,40 +11,33 @@
 <meta property="og:title" content="Paragliding Guiding, Courses &amp; Camps | Birdmen Paragliding" />
 <meta property="og:description" content="Paragliding guiding, camps, courses and coaching for licensed pilots in the Western Cape, South Africa." />
 <meta property="og:image" content="https://flyinflow.com/birdmen-day-trips-hero.jpg" />
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
-<link rel="stylesheet" href="/styles.css" />
-<link rel="stylesheet" href="/programmes.css" />
+<link rel="stylesheet" href="/programme.css" />
 </head>
 <body>
-  <section class="hero hero-photo" style="border-top:none; background-image:url('/birdmen-day-trips-hero.jpg');">
-    <div class="wrap wide">
-      <div class="site-nav">
-        <a href="/"><img class="logo" src="/birdmen-logo.png" alt="Birdmen Paragliding" /></a>
-        <nav class="site-nav-links">
-          <a href="/birdmen-programmes" class="active">Programmes</a>
-          <a href="/book/welcome">Existing application</a>
-        </nav>
-      </div>
-      <h1>Fly with us</h1>
-      <p class="lede">Paragliding guiding, camps, courses and coaching in the Western Cape.</p>
-    </div>
-  </section>
-
-  <main class="wrap wide grid-page">
+<header class="hero short">
+  <div class="hero-photo" style="background-image:url('/birdmen-day-trips-hero.jpg')"></div>
+  <nav class="nav wrap" aria-label="Main">
+    <a href="/"><img src="/birdmen-logo.png" alt="Birdmen Paragliding" /></a>
+    <ul><li><a href="/birdmen-programmes">All programmes</a></li><li><a href="/book/welcome">Existing application</a></li></ul>
+  </nav>
+  <div class="hero-body wrap"><div><h1>Fly with us</h1><p>Paragliding guiding, camps, courses and coaching in the Western Cape.</p></div></div>
+</header>
+<main>
+  <div class="wrap">
     <div class="filters" id="filters" role="group" aria-label="Show a kind of programme"></div>
-    <p class="note" id="status" role="status">Loading programmes…</p>
-    <div class="pgrid" id="grid"></div>
-  </main>
-
-  <footer class="site-foot">
-    <div class="wrap">
-      <p>Fly In Flow is run by Fly100, in partnership with Birdmen Paragliding</p>
-      <p><a href="/contact">Contact</a> · <a href="/refunds">Refunds</a> · <a href="/privacy">Privacy</a></p>
-    </div>
-  </footer>
+    <p class="msg" id="status" role="status">Loading programmes…</p>
+    <div class="pcs" id="grid"></div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>Fly In Flow is run by Fly100, in partnership with Birdmen Paragliding</span>
+  <ul><li><a href="/contact">Contact</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li></ul>
+</div></footer>
 <script src="/programmes.js"></script>
 <script>
   let all = [], kind = ''
@@ -56,39 +49,43 @@
     const blocks = Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')
     return `<div class="pbar" role="img" aria-label="${n} of ${cap} places taken"><span class="blocks">${blocks}</span><span class="n">${n} of ${cap} pilots going</span></div>`
   }
+  const ICON = { days: '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>', group: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.800c1.700.900 2.700 2.600 3 5.200"/>', next: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>' }
+  const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`
   function card(p) {
     const next = p.dates[0], more = p.dates.length - 1
-    const when = next ? dateRange(next.start_date, next.end_date) + (more > 0 ? ` · ${more} more date${more === 1 ? '' : 's'}` : '') : 'Dates on request'
-    // How long it is and how many pilots, when staff have set them.
-    const facts = [p.per_day ? 'Booked by the day' : p.days > 1 ? `${p.days} days` : '', p.group > 0 ? `Up to ${p.group} pilots` : ''].filter(Boolean).join(' · ')
-    const chip = next ? `<span class="chip ${esc(next.tone)}">${esc(next.places)}</span>` : ''
-    const going = next ? goingText(next.going) : ''
+    const when = next ? dateWords(next.start_date, next.end_date) + (more > 0 ? `, ${more} more date${more === 1 ? '' : 's'}` : '') : 'Dates on request'
+    const facts = [[p.per_day ? 'By the day' : p.days > 1 ? `${p.days} days` : '', 'days'], [p.group > 0 ? (p.group === 1 ? 'One to one' : `Up to ${p.group} pilots`) : '', 'group'], [when, 'next']].filter(([t]) => t)
     const page = `/birdmen-programmes/${encodeURIComponent(p.slug)}`
-    return `<article class="pcard">
-      <a class="pphoto" href="${page}" style="background-image:url('${esc(photo(p))}')" aria-label="${esc(p.name)}">${chip}</a>
-      <div class="pbody">
-        <div class="pwhen">${esc(when)}</div>
+    const cap = next ? Number(next.capacity) || 0 : 0, n = next ? Math.min(next.going, cap) : 0
+    const seats = cap > 0 && cap <= 12 ? `<p class="going"><span class="seats" aria-hidden="true">${Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><span class="small">${esc(next.places)}</span></p>` : ''
+    const price = p.price_from == null ? '<span class="measure">On request</span>' : `<span class="measure">${esc(zar(p.price_from))}</span><span class="small muted">${p.per_day ? 'per pilot, a day' : 'per pilot'}${p.price_local_from != null ? `, ${esc(zar(p.price_local_from))} with a local licence` : ''}</span>`
+    return `<article class="pc">
+      <a class="pc-photo" href="${page}" aria-label="${esc(p.name)}"><img src="${esc(photo(p))}" alt="" loading="lazy" /></a>
+      <div class="pc-body">
         <h2><a href="${page}">${esc(p.name)}</a></h2>
-        <p class="pline">${esc(p.tagline)}</p>
-        ${facts ? `<p class="pfacts">${esc(facts)}</p>` : ''}
-        ${going ? goingBar(next) : ''}
-        <div class="pfoot">
-          <div class="pprice">${priceHtml(p)}</div>
-          <div class="pbtns"><a class="cta secondary" href="${page}">Details</a><a class="cta" href="${esc(applyUrl(p))}">${esc(mainButton(p))}</a></div>
-        </div>
+        <p class="pc-line">${esc(p.tagline)}</p>
+        <ul class="pc-facts">${facts.map(([t, k]) => `<li>${icon(k)}<span>${esc(t)}</span></li>`).join('')}</ul>
+        ${seats}
+        <div class="pc-foot"><div class="pc-price">${price}</div><a class="btn ghost" href="${page}">See the programme</a></div>
       </div>
     </article>`
   }
+  // Filters appear by themselves once there are more programmes than fit on one screen.
+  const FILTERS_FROM = 5
+  const MONTHS_LONG = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const monthsOf = (p) => [...new Set(p.dates.map((d) => d.start_date.slice(0, 7)))]
+  const fits = (p) => !kind || (kind === 'dated' ? p.dates.length > 0 : kind === 'open' ? p.dates.some((d) => !d.full) : kind === 'ask' ? p.dates.length === 0 : monthsOf(p).includes(kind))
   function draw() {
-    const kinds = [...new Set(all.map((p) => p.kind).filter(Boolean))]
-    // The filter row is switched off while there are only a few programmes. Set to true to bring it back.
-    const SHOW_FILTERS = false
-    filters.hidden = !SHOW_FILTERS
-    filters.innerHTML = SHOW_FILTERS && kinds.length > 1 ? [['', 'All', all.length], ...kinds.map((k) => [k, k, all.filter((p) => p.kind === k).length])]
-      .map(([value, label, n]) => `<button type="button" class="fbtn${kind === value ? ' on' : ''}" data-kind="${esc(value)}" aria-pressed="${kind === value}">${esc(label)} <span>${n}</span></button>`).join('') : ''
-    const shown = all.filter((p) => !kind || p.kind === kind)
+    const show = all.length >= FILTERS_FROM
+    filters.hidden = !show
+    const months = [...new Set(all.flatMap(monthsOf))].sort().slice(0, 6).map((m) => [m, `${MONTHS_LONG[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`])
+    const options = [['', 'All'], ['open', 'Places open'], ['dated', 'Set dates'], ['ask', 'Dates on request'], ...months].filter(([v]) => !v || all.some((p) => { const k = kind; kind = v; const ok = fits(p); kind = k; return ok }))
+    const count = (v) => { const k = kind; kind = v; const n = all.filter(fits).length; kind = k; return n }
+    filters.innerHTML = show ? options.map(([value, label]) => `<button type="button" class="fbtn${kind === value ? ' on' : ''}" data-kind="${esc(value)}" aria-pressed="${kind === value}">${esc(label)} <span class="measure">${count(value)}</span></button>`).join('') : ''
+    const shown = all.filter(fits)
+    grid.className = 'pcs' + (all.length >= FILTERS_FROM ? ' many' : '')
     grid.innerHTML = shown.map(card).join('')
-    statusLine.textContent = all.length ? '' : 'No programmes are listed right now. Please check back soon.'
+    statusLine.textContent = all.length ? (shown.length ? '' : 'Nothing matches that choice right now.') : 'No programmes are listed right now. Please check back soon.'
   }
   filters.addEventListener('click', (e) => { const b = e.target.closest('button[data-kind]'); if (b) { kind = b.dataset.kind; draw() } })
   loadProgrammes().then((list) => { all = list; draw() }).catch(() => { statusLine.innerHTML = 'The programmes did not load. Please reload the page, or <a href="/book/apply">apply here</a>.' })
