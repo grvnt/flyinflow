@@ -248,3 +248,6 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
   .nav img { height: 48px; }
   .nav ul { justify-content: center; gap: var(--space-6); }
 }
+/* list page: hero text centred; the logo and menu stay where they are */
+.hero.short .hero-body { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.hero.short .hero-body p { margin-left: auto; margin-right: auto; }
