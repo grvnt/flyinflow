@@ -271,4 +271,4 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 .home .hero-body p { max-width: 38ch; }
 .home .hero-body .btn { margin-top: var(--space-8); }
 @media (min-width: 861px) { .home .hero.short { min-height: 88svh; } }
-@media (min-width: 861px) { .home .hero.short .hero-photo { background-size: auto 135%; background-position: 25% 100%; } }
+@media (min-width: 861px) { .home .hero.short .hero-photo { background-size: auto 135%; background-position: 54% 100%; } }
