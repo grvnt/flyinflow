@@ -103,5 +103,6 @@
   filters.addEventListener('click', (e) => { const b = e.target.closest('button[data-kind]'); if (b) { kind = b.dataset.kind; draw() } })
   loadProgrammes().then((list) => { all = list; draw() }).catch(() => { statusLine.innerHTML = 'The programmes did not load. Please reload the page, or <a href="/book/apply">apply here</a>.' })
 </script>
+<script src="/me.js"></script>
 </body>
 </html>
