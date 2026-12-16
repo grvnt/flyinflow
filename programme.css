@@ -276,3 +276,20 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 .home .hero-body .btn { margin-top: var(--space-8); }
 @media (min-width: 861px) { .home .hero.short { min-height: 88svh; } }
 @media (min-width: 861px) { .home .hero.short .hero-photo { background-size: auto 135%; background-position: 54% 100%; } }
+
+/* Loading: a small paraglider circling in a thermal. Shown only when a page takes longer than a moment. */
+.thermal { display: grid; justify-items: center; gap: 12px; color: var(--color-muted); font-size: 0.9375rem; opacity: 0; animation: th-in 0.25s 0.35s ease-out forwards; }
+.thermal.middle { position: fixed; inset: 0; align-content: center; pointer-events: none; }
+.thermal svg { display: block; overflow: visible; }
+.th-ring { fill: none; stroke: var(--color-line); stroke-dasharray: 2 4; }
+.th-wing { fill: var(--color-accent); }
+.th-lines { fill: none; stroke: var(--color-muted); stroke-width: 0.6; }
+.th-pilot { fill: none; stroke: var(--color-text); stroke-width: 3.2; stroke-linecap: round; }
+/* Two swings, a quarter turn apart, make the circle. The lean follows the sideways swing. */
+.th-x { animation: th-x 1.7s ease-in-out infinite alternate; } .th-y { animation: th-y 1.7s -0.85s ease-in-out infinite alternate; } .th-lean { animation: th-lean 1.7s ease-in-out infinite alternate; }
+@keyframes th-in { to { opacity: 1; } }
+@keyframes th-x { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+@keyframes th-y { from { transform: translateY(-13px) scale(0.75); } to { transform: translateY(13px) scale(1.15); } }
+@keyframes th-lean { from { transform: rotate(18deg); } to { transform: rotate(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .th-x, .th-y, .th-lean { animation: none; } }
+.msg:has(> .thermal) { padding: var(--space-6) 0 var(--space-16); }
