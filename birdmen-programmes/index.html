@@ -70,7 +70,7 @@
     const facts = [[p.per_day ? 'By the day' : p.days > 1 ? `${p.days} days` : '', 'days'], [p.group > 0 ? (p.group === 1 ? 'One to one' : `Up to ${p.group} pilots`) : '', 'group'], [when, 'next']].filter(([t]) => t)
     const page = `/birdmen-programmes/${encodeURIComponent(p.slug)}`
     const cap = next ? Number(next.capacity) || 0 : 0, n = next ? Math.min(next.going, cap) : 0
-    const seats = cap > 0 && cap <= 12 ? `<p class="going"><span class="seats" aria-hidden="true">${Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><span class="small">${esc(next.places)}</span></p>` : ''
+    const seats = cap > 0 && cap <= 12 ? `<p class="going"><span class="seats${next.full ? ' full' : ''}" aria-hidden="true">${Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><span class="small places${next.full ? ' full' : ''}">${esc(next.places)}</span></p>` : ''
     const price = p.price_from == null ? '<span class="measure">On request</span>' : `<span class="measure">${esc(zar(p.price_from))}</span><span class="small muted">${p.per_day ? 'per pilot, a day' : 'per pilot'}${p.price_local_from != null ? `, ${esc(zar(p.price_local_from))} with a local licence` : ''}</span>`
     return `<article class="pc">
       <a class="pc-photo" href="${page}" aria-label="${esc(p.name)}"><img src="${esc(photo(p))}" alt="" loading="lazy" /></a>

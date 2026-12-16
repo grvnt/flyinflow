@@ -133,8 +133,12 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 .datelist li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); align-items: center; padding: var(--space-6) 0; border-bottom: 1px solid var(--color-line); }
 .datelist .when { font-size: var(--text-title); }
 .seats { display: flex; gap: var(--space-1); margin-bottom: var(--space-2); }
-.seats i { width: 24px; height: 6px; background: var(--color-line); }
-.seats i.on { background: var(--color-accent-2); }
+/* Seats on a date: green while there are places (solid is taken, outline is free), all amber once it is full. */
+.seats i { width: 24px; height: 8px; border: 1px solid var(--color-good); }
+.seats i.on { background: var(--color-good); }
+.seats.full i { background: var(--color-full); border-color: var(--color-full); }
+.places { color: var(--color-good); }
+.places.full { color: var(--color-full); }
 .muted { color: var(--color-muted); } .small { font-size: var(--text-small); }
 .msg { padding: var(--space-16) 0; text-align: left; }
 @media (max-width: 860px) {
@@ -161,7 +165,7 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 @media (max-width: 860px) { .price.one ul { columns: 1; } }
 
 /* ---- second version: icons, ticks, flight drawing, booking bar, list cards ---- */
-:root { --color-good: oklch(76% 0.15 150); }
+:root { --color-good: oklch(76% 0.15 150); --color-full: oklch(82% 0.15 85); }
 .ic { width: 20px; height: 20px; fill: none; stroke: var(--color-accent-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .facts .ic { display: block; width: 24px; height: 24px; margin-bottom: var(--space-4); }
 .stick { position: sticky; top: var(--space-24); }
