@@ -166,7 +166,7 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 
 /* ---- second version: icons, ticks, flight drawing, booking bar, list cards ---- */
 :root { --color-good: oklch(76% 0.15 150); --color-full: oklch(82% 0.15 85); }
-.ic { width: 20px; height: 20px; fill: none; stroke: var(--color-accent-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .facts .ic { display: block; width: 24px; height: 24px; margin-bottom: var(--space-4); }
 .stick { position: sticky; top: var(--space-24); }
 .flight { margin: var(--space-12) 0 0; max-width: 420px; }
