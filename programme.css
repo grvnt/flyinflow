@@ -88,7 +88,7 @@ section { padding: var(--space-32) 0 0; }
 
 footer { border-top: 1px solid var(--color-line); padding: var(--space-8) 0; font-size: var(--text-small); color: var(--color-muted); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
-footer ul { display: flex; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+footer ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; }
 
 h1 { letter-spacing: -0.04em; }
 .measure { font-family: var(--font-measure); font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
