@@ -39,8 +39,9 @@ const goingText = (n) => (n > 0 ? `${n} pilot${n === 1 ? '' : 's'} going` : '')
 const mainButton = (p) => (!p.dates.length ? 'Interested' : p.dates.every((d) => d.full) ? 'Join the waitlist' : 'Apply')
 
 // Simple formatting for the long text: empty line = new paragraph, "- " lines = a list, **bold**, [words](https://link).
+// Our own pages open in the same tab; other websites in a new one.
 function inline(t) {
-  return esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  return esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (_, words, url) => `<a href="${url}"${/^https:\/\/([a-z]+\.)?flyinflow\.com(\/|$)/.test(url) ? '' : ' target="_blank" rel="noopener"'}>${words}</a>`)
 }
 function rich(text) {
   return String(text ?? '').split(/\n\s*\n/).map((block) => {
