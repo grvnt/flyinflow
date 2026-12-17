@@ -333,3 +333,8 @@ section h2 { padding-top: 0; border-top: 0; }
 .price .stay, .close .band { background: var(--color-lift); }
 /* The hero photo moves slowly behind the page on every programme. Its lower edge is cut at the end of the hero. */
 @media (min-width: 861px) { .hero { overflow: clip; } .hero-photo { will-change: transform; } }
+/* A guide's certificate sits under their photo. The badge is dark blue, so it gets a light circle. */
+.faces { display: grid; justify-items: center; gap: var(--space-6); }
+.guide img.seal { width: 112px; height: 112px; background: var(--color-text); filter: none; }
+.guide .bio ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+@media (max-width: 860px) { .faces { gap: var(--space-4); } .guide img.seal { width: 80px; height: 80px; } }
