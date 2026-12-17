@@ -1,0 +1,46 @@
+/* The page about guided paragliding around Cape Town. Everything else comes from programme.css. */
+.cape h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); max-width: 14ch; }
+.cape .hero-body p { max-width: 34ch; }
+.cape .go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); margin-top: var(--space-8); }
+.cape section { scroll-margin-top: 40px; }
+.how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-16); align-items: center; }
+.how .timetable { margin-top: var(--space-12); gap: var(--space-8); }
+.map { margin: 0; }
+.map svg { display: block; width: 100%; height: auto; max-height: 82vh; }
+.map .land { fill: oklch(20% 0 0); stroke: oklch(38% 0 0); stroke-width: 1; }
+.map circle { fill: var(--color-accent); }
+.map rect { fill: var(--color-text); }
+.map text { fill: var(--color-text); font-family: var(--font-body); font-size: 19px; paint-order: stroke; stroke: var(--color-ground); stroke-width: 5px; stroke-linejoin: round; }
+.map .home text { font-weight: 500; }
+.map a:hover text, .map a:focus-visible text { text-decoration: underline; }
+.map a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.map figcaption { margin-top: var(--space-4); font-size: var(--text-small); color: var(--color-muted); }
+.cape .pcs { padding: var(--space-12) 0 0; }
+.cape .pc h3 { font-size: 1.375rem; }
+.cape .pc dl, .whofor dl { margin: 0; }
+.site { scroll-margin-top: 96px; }
+.site .pc-body { gap: var(--space-4); }
+.site .pc-line { margin: 0; }
+.site dl { margin-top: auto; display: grid; gap: var(--space-2); font-size: var(--text-small); }
+.site dl div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--space-3); }
+.cape dt { color: var(--color-muted); } .cape dd { margin: 0; overflow-wrap: anywhere; }
+.tbc { color: var(--color-full); }
+.nophoto { display: grid; place-items: center; height: 100%; color: var(--color-muted); font-size: var(--text-small); }
+.site:target { box-shadow: inset 0 0 0 1px var(--color-accent); }
+.prog .pc-body { gap: var(--space-6); } .prog .pc-line { margin: 0; }
+.prog .money { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
+.prog .money dd { font-size: 1.75rem; line-height: 1.2; } .prog dt { font-size: var(--text-small); }
+.prog ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.prog li { position: relative; padding-left: var(--space-6); } .prog li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-good); }
+.prog .acts { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+.whofor { display: grid; gap: var(--space-6); max-width: 60ch; } .whofor > p:first-child { font-size: 1.375rem; line-height: 1.4; }
+.whofor dd { font-size: 1.5rem; }
+.faq { display: grid; gap: var(--space-3); }
+.faq details { background: var(--color-lift); }
+.faq summary { cursor: pointer; padding: var(--space-4) var(--space-6); font-weight: 500; font-size: 1.125rem; }
+.faq summary:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.faq details > div { padding: 0 var(--space-6) var(--space-6); display: grid; gap: var(--space-3); max-width: 66ch; }
+@media (max-width: 860px) {
+  .how { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); } .map text { font-size: 21px; }
+  .cape .bar .bn { display: none; }
+}
