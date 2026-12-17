@@ -17,6 +17,29 @@
       </div></article>`
   }
 
+  // The photos, 12 at a time. A site's button, or the site on the map, shows that site's photos only.
+  function gallery(sites, photos) {
+    const STEP = 12, box = $('shots'), more = $('moreShots'), big = $('big'), name = Object.fromEntries(sites.map((s) => [s.id, s.name]))
+    let site = '', most = STEP, at = 0
+    const list = () => photos.filter((p) => !site || p.site === site)
+    const draw = () => {
+      const now = list()
+      box.innerHTML = now.slice(0, most).map((p, i) => `<button class="shot" type="button" data-i="${i}" aria-label="Open the photo: ${esc(p.alt)}"><img src="${esc(sized(p.url, 's'))}" srcset="${esc(sized(p.url, 's'))} 480w, ${esc(sized(p.url, 'm'))} 1100w" sizes="(max-width: 860px) 50vw, 25vw" alt="" loading="lazy" /><span>${esc(name[p.site] || '')}</span></button>`).join('') || `<p class="msg">${site ? `Photos of ${esc(name[site] || 'this site')} are coming.` : 'Photos are coming.'}</p>`
+      more.hidden = now.length <= most
+      for (const b of document.querySelectorAll('#siteFilters [data-site]')) { const on = b.dataset.site === site; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.hidden = !!b.dataset.site && !on && !photos.some((p) => p.site === b.dataset.site) }
+    }
+    const pick = (id) => { site = id; most = STEP; draw() }
+    const open = (i) => { const now = list(), p = now[(at = (i + now.length) % now.length)]; $('bigImg').src = sized(p.url, 'l'); $('bigImg').alt = p.alt; $('bigText').textContent = name[p.site] || ''; if (!big.open) big.showModal() }
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-site], .shot, [data-step]'); if (!el) return
+      if (el.matches('.shot')) open(Number(el.dataset.i)); else if (el.dataset.step) open(at + Number(el.dataset.step)); else pick(el.dataset.site)
+    })
+    big.addEventListener('click', (e) => { if (e.target === big) big.close() })
+    big.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') open(at + 1); if (e.key === 'ArrowLeft') open(at - 1) })
+    more.addEventListener('click', () => { most += STEP; draw() })
+    draw()
+  }
+
   fetch(`${FEED}?page=cape-town`).then((r) => { if (!r.ok) throw new Error('not loaded'); return r.json() }).then(({ programmes = [], page }) => {
     const find = (slug) => programmes.find((p) => p.slug === slug), day = find('day-guiding'), tour = find('cape-local-tour')
     if (day) {
@@ -33,16 +56,11 @@
         'Transport included if you stay near Table View', 'Airport pickup and accommodation on request'], tour.deposit ? price('Deposit', tour.deposit) : ''),
     ].filter(Boolean)
     $('cards').innerHTML = cards.join('') || '<p class="msg">Prices are not online at the moment. Please send us a message.</p>'
-    if (!page) return
+    if (!page) { gallery([], []); return }
     if (https(page.photo)) $('heroPhoto').style.backgroundImage = `url('${sized(page.photo, innerWidth > 800 ? 'l' : 'm')}')`
-    for (const s of page.sites || []) {
-      const el = $(s.id); if (!el) continue
-      el.querySelector('h3').textContent = s.name; if (s.text) el.querySelector('.pc-line').textContent = s.text
-      for (const k of ['wind', 'style', 'level']) if (s[k]) el.querySelector(`[data-f=${k}]`).textContent = s[k]
-      if (https(s.photo)) el.querySelector('.pc-photo').innerHTML = `<img src="${esc(sized(s.photo, 'm'))}" alt="${esc(s.alt)}" loading="lazy" />`
-    }
+    gallery(page.sites || [], (page.photos || []).filter((p) => https(p.url)))
     if (page.min_level) $('minLevel').textContent = page.min_level
     if (page.other_activity) $('activity').textContent = page.other_activity
     if (page.stay) $('stay').textContent = page.stay
-  }).catch(() => { $('cards').innerHTML = '<p class="msg">The prices did not load. Please reload the page, or <a href="/birdmen-programmes">see all programmes</a>.</p>' })
+  }).catch(() => { $('cards').innerHTML = '<p class="msg">The prices did not load. Please reload the page, or <a href="/birdmen-programmes">see all programmes</a>.</p>'; $('shots').innerHTML = '<p class="msg">The photos did not load.</p>' })
 })()
