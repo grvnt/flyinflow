@@ -58,3 +58,13 @@ async function loadProgrammes() {
   if (!res.ok) throw new Error('The list did not load')
   return (await res.json()).programmes ?? []
 }
+// One block for each place on a date, filled for each confirmed pilot. Before the first pilot confirms, the words alone say enough.
+function seatBlocks(d) {
+  const cap = Number(d.capacity) || 0, n = Math.min(Number(d.going) || 0, cap)
+  return n > 0 && cap <= 12 ? `<span class="seats${d.full ? ' full' : ''}" aria-hidden="true">${Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>` : ''
+}
+// The coming dates as short lines: the date, then how full it is. `link` adds Apply or Join the waitlist to each.
+function dateLines(p, most, link) {
+  const rest = p.dates.length - most
+  return p.dates.length ? `<ul class="dl${link ? ' acts' : ''}">${p.dates.slice(0, most).map((d) => `<li class="${d.full ? 'full' : ''}"><span class="measure">${esc(dateWords(d.start_date, d.end_date))}</span><span class="dl-state">${seatBlocks(d)}<span class="places${d.full ? ' full' : ''}">${esc(d.places)}</span></span>${link ? `<a href="${esc(applyUrl(p))}">${d.full ? 'Join the waitlist' : 'Apply now'}</a>` : ''}</li>`).join('')}</ul>${rest > 0 ? `<p class="dl-more">${link ? '<a href="#dates">' : ''}${rest} more date${rest === 1 ? '' : 's'}${link ? '</a>' : ''}</p>` : ''}` : ''
+}

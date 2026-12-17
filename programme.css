@@ -293,3 +293,22 @@ section h2 { padding-top: var(--space-6); border-top: 1px solid var(--color-line
 @keyframes th-lean { from { transform: rotate(18deg); } to { transform: rotate(-18deg); } }
 @media (prefers-reduced-motion: reduce) { .th-x, .th-y, .th-lean { animation: none; } }
 .msg:has(> .thermal) { padding: var(--space-6) 0 var(--space-16); }
+
+/* Dates as short lines, on the cards and in the box at the top of a programme. Green can be joined, amber is full. */
+.dl { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-2); }
+.dl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); padding: var(--space-3); background: var(--color-ground); border-left: 3px solid var(--color-good); font-size: var(--text-small); line-height: 1.4; }
+.dl li.full { border-left-color: var(--color-full); } .dl li.full > .measure { color: var(--color-muted); }
+.dl-state { display: flex; align-items: center; gap: var(--space-2); } .dl .seats { margin: 0; } .dl .seats i { width: 12px; height: 12px; }
+.dl a { font-weight: 500; text-underline-offset: 4px; color: var(--color-text); white-space: nowrap; }
+.dl-more { margin: calc(var(--space-3) * -1) 0 var(--space-6); font-size: var(--text-small); color: var(--color-muted); }
+.offer .dl { margin: var(--space-6) 0 0; } .offer .dl li { background: var(--color-lift); } .offer .dl.acts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .offer .dl .dl-state { grid-row: 2; } .offer .dl a { grid-row: 1 / 3; grid-column: 2; }
+.offer .dl-more { margin: var(--space-3) 0 0; }
+/* Cards and date rows stand out from the page. */
+:root { --color-lift: oklch(17% 0.010 75); --color-rim: oklch(32% 0.012 78); }
+.pc, .offer { background: var(--color-lift); box-shadow: inset 0 0 0 1px var(--color-rim); } .offer .dl li { background: var(--color-ground); }
+.datelist { border-top: 0; display: grid; gap: var(--space-3); }
+.datelist li { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr) 160px; padding: var(--space-6); border: 0; border-left: 3px solid var(--color-good); background: var(--color-lift); }
+.datelist li.full { border-left-color: var(--color-full); }
+.datelist .btn { justify-self: end; height: 44px; padding: 0 var(--space-6); font-size: var(--text-small); }
+@media (max-width: 1000px) { .datelist li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } .datelist .btn { margin-top: var(--space-2); justify-self: start; } }
+#dates { scroll-margin-top: 96px; }

@@ -46,11 +46,6 @@
       return m ? `<li><h3>${esc(m[1])}</h3><div>${rich(m[2])}</div></li>` : `<li class="plain"><div>${rich(b)}</div></li>`
     }).join('')
   }
-  // One block for each place on a date, filled for each confirmed pilot.
-  function seats(d) {
-    const cap = Number(d.capacity) || 0, n = Math.min(Number(d.going) || 0, cap)
-    return cap > 0 && cap <= 12 ? `<span class="seats${d.full ? ' full' : ''}" aria-hidden="true">${Array.from({ length: cap }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>` : ''
-  }
   const ICON = { days: '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>', group: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.800c1.700.900 2.700 2.600 3 5.200"/>', next: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>', seat: '<circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.800 2.800L16 9.500"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/>' }
   const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`
   // The shape of a cross-country flight: launch, climb in a thermal, glide, climb again, land.
@@ -74,7 +69,7 @@
     const offer = document.getElementById('offer')
     offer.innerHTML = `${p.price_from == null ? '<p class="only">Price on request</p>' : `<dl><div><dt>${per}</dt>${money(p.price_from)}</div>${p.price_local_from != null ? `<div><dt>With a local licence</dt>${money(p.price_local_from)}</div>` : ''}</dl>`}
       <a class="btn" href="${apply}">${esc(label)}</a>
-      <p>${next ? `Next date: ${esc(dateWords(next.start_date, next.end_date))}.` : 'We plan the dates around you and the weather.'}</p>`
+      ${next ? dateLines(p, 3, true) : '<p>We plan the dates around you and the weather.</p>'}`
     offer.hidden = false
     const bar = document.getElementById('bar')
     bar.innerHTML = `<div class="wrap"><span class="bn">${esc(p.name)}</span><span class="measure">${p.price_from == null ? 'Price on request' : esc(zar(p.price_from)) + (p.per_day ? ' a day' : '')}</span><a class="btn" href="${apply}">${esc(label)}</a></div>`
@@ -84,8 +79,7 @@
     const facts = [
       p.per_day ? ['By the day', 'Book one day or several', 'sun'] : p.days > 1 ? [`${p.days} days`, 'Length of the trip', 'days'] : null,
       p.group > 0 ? [p.group === 1 ? '1 pilot' : `Up to ${p.group} pilots`, p.group === 1 ? 'One to one with your coach' : 'In one group', 'group'] : null,
-      next ? [dateWords(next.start_date, next.end_date), p.dates.length > 1 ? `Next date, ${p.dates.length - 1} more below` : 'Next date', 'next'] : ['Dates on request', 'Planned around you and the weather', 'next'],
-      next ? [next.places, 'On the next date', 'seat'] : null,
+      next ? null : ['Dates on request', 'Planned around you and the weather', 'next'],
     ].filter(Boolean)
     const own = (p.photos || []).map(safe).filter(Boolean).slice(0, 3)
     const shots = own.length ? own.map((u, i) => `<img src="${esc(sized(u, i === 0 ? 'l' : 'm'))}" alt="${esc(p.name)}" loading="lazy" />`)
@@ -96,11 +90,12 @@
     const chosen = (p.guides || []).filter((g) => g && g.name)
     const guides = chosen.length ? chosen.map((g) => guide(safe(g.photo_url) ? esc(sized(g.photo_url, 'm')) : '', g.name, g.role, g.bio ? rich(g.bio) : '')).join('')
       : guide('/grant-bio.webp', 'Grant Smith', 'Birdmen instructor, guide and coach', `<p>Grant realised his childhood dream of flying when he got his licence through Birdmen in 2008. Today Grant is dedicated to paragliding mastery and flow coaching, holding multiple site records including the longest foot-launched flight on an EN B glider in South Africa, and is one of only a handful of pilots to have flown over 200km in the Western Cape. But for Grant, the true goal isn’t to achieve but to learn, grow, and fly in flow.</p>`) + (both ? guide('/wj-bio.jpg', 'WJ de Vries', 'Birdmen guide and coach', `<p>WJ’s love for flying began with kites and parafoils as a kid, then skydiving, until mentorship from Birdmen introduced him to paragliding, where he found more joy in the canopy ride than the freefall. With over 11,700km and 950 flying hours, WJ holds the African XC distance record using 3 turnpoints at 276km, and coaches pilots on building confidence and making sound flying decisions.</p>`) : '')
-    const dates = p.dates.length ? `<ul class="datelist">${p.dates.map((d) => `<li>
+    const dates = p.dates.length ? `<ul class="datelist">${p.dates.map((d) => `<li class="${d.full ? 'full' : ''}">
         <span class="measure when">${esc(dateWords(d.start_date, d.end_date))}</span>
         <span>${esc(d.name)}</span>
         <span class="measure">${d.price > 0 ? esc(zar(d.price)) : ''}</span>
-        <span>${seats(d)}<span class="small places${d.full ? ' full' : ''}">${esc(d.places)}</span></span>
+        <span>${seatBlocks(d)}<span class="small places${d.full ? ' full' : ''}">${esc(d.places)}</span></span>
+        <a class="btn${d.full ? ' ghost' : ''}" href="${apply}">${d.full ? 'Join the waitlist' : 'Apply now'}</a>
       </li>`).join('')}</ul>` : ''
     main.innerHTML = `
       ${facts.length > 1 ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b, k]) => `<li>${icon(k)}<strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
@@ -113,7 +108,7 @@
       </div></div></section>` : ''}
       <section><div class="wrap guides">${guides}</div></section>
       <section class="close"><div class="wrap">
-        ${dates ? `<h2>Upcoming dates</h2>${dates}` : ''}
+        ${dates ? `<h2 id="dates">Upcoming dates</h2>${dates}` : ''}
         <div class="band"${dates ? ' data-after' : ''}>
           <div><h2>${dates ? 'Questions, or need to hire equipment?' : 'Dates to suit you and the weather'}</h2>
           <p>${dates ? '' : 'Tell us you are interested and we will be in touch. '}Need to hire equipment? Send a message with your skill level and weight so we bring the right gear.</p></div>
