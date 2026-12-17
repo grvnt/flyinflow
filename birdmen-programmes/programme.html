@@ -51,9 +51,9 @@
   // The shape of a cross-country flight: launch, climb in a thermal, glide, climb again, land.
   const FLIGHT = `<figure class="flight"><svg viewBox="0 0 420 260" role="img" aria-label="Drawing of a cross-country flight: launch from a ridge, climb, glide, climb again and land">
     <path class="land" d="M0 236h420M0 236l34-58 22-14 26 30 38 20 54 12 60-6 46 10 60-4 80 10"/>
-    <path class="air" d="M56 164l10-14-12-12 14-12-12-13 14-12-12-13 14-12-10-12 96 76 10-14-12-12 14-13-12-12 14-13-12-12 14-13-10-11 118 152"/>
+    <path class="air" d="M56 164l10-14-12-12 14-12-12-13 14-12-12-13 14-12-10-12 96 76 10-14-12-12 14-13-12-12 14-13-12-12 14-13-10-11L358 226"/>
     <circle class="dot" cx="56" cy="164" r="4"/><circle class="dot" cx="358" cy="226" r="4"/>
-    <text x="68" y="186">Launch</text><text x="84" y="40">Climb</text><text x="118" y="104">Glide</text><text x="262" y="34">Climb again</text><text x="322" y="212" text-anchor="end">Land</text>
+    <text x="68" y="186">Launch</text><text x="62" y="54" text-anchor="middle">Climb</text><text x="114" y="92">Glide</text><text x="176" y="44">Climb again</text><text x="368" y="218">Land</text>
   </svg></figure>`
   loadProgrammes().then((list) => {
     const p = list.find((x) => x.slug === slug)
@@ -95,10 +95,10 @@
         <span>${esc(d.name)}</span>
         <span class="measure">${d.price > 0 ? esc(zar(d.price)) : ''}</span>
         <span>${seatBlocks(d)}<span class="small places${d.full ? ' full' : ''}">${esc(d.places)}</span></span>
-        <a class="btn${d.full ? ' ghost' : ''}" href="${apply}">${d.full ? 'Join the waitlist' : 'Apply now'}</a>
+        ${d.full ? '' : `<a class="btn" href="${apply}">Apply now</a>`}
       </li>`).join('')}</ul>` : ''
     main.innerHTML = `
-      ${facts.length > 1 ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b, k]) => `<li>${icon(k)}<strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
+      ${facts.length ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b, k]) => `<li>${icon(k)}<strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
       ${p.about ? `<section><div class="wrap days"><div class="stick"><h2>About ${esc(p.name)}</h2>${FLIGHT}</div><ol class="timetable">${rows(p.about)}</ol></div>${video ? `<div class="wrap">${video}</div>` : ''}</section>` : ''}
       <section><div class="wrap photos n${shots.length}">${shots.join('')}</div></section>
       ${p.included || p.not_included || p.for_whom ? `<section><div class="wrap"><h2>What you get</h2><div class="price cols${[p.included, p.not_included, p.for_whom].filter(Boolean).length}">

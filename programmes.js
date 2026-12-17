@@ -66,5 +66,5 @@ function seatBlocks(d) {
 // The coming dates as short lines: the date, then how full it is. `link` adds Apply or Join the waitlist to each.
 function dateLines(p, most, link) {
   const rest = p.dates.length - most
-  return p.dates.length ? `<ul class="dl${link ? ' acts' : ''}">${p.dates.slice(0, most).map((d) => `<li class="${d.full ? 'full' : ''}"><span class="measure">${esc(dateWords(d.start_date, d.end_date))}</span><span class="dl-state">${seatBlocks(d)}<span class="places${d.full ? ' full' : ''}">${esc(d.places)}</span></span>${link ? `<a href="${esc(applyUrl(p))}">${d.full ? 'Join the waitlist' : 'Apply now'}</a>` : ''}</li>`).join('')}</ul>${rest > 0 ? `<p class="dl-more">${link ? '<a href="#dates">' : ''}${rest} more date${rest === 1 ? '' : 's'}${link ? '</a>' : ''}</p>` : ''}` : ''
+  return p.dates.length ? `<ul class="dl${link ? ' acts' : ''}">${p.dates.slice(0, most).map((d) => `<li class="${d.full ? 'full' : ''}"><span class="measure">${esc(dateWords(d.start_date, d.end_date))}</span><span class="dl-state">${seatBlocks(d)}<span class="places${d.full ? ' full' : ''}">${esc(d.places)}</span></span>${link && !d.full ? `<a href="${esc(applyUrl(p))}">Apply now</a>` : ''}</li>`).join('')}</ul>${rest > 0 ? `<p class="dl-more">${link ? '<a href="#dates">' : ''}${rest} more date${rest === 1 ? '' : 's'}${link ? '</a>' : ''}</p>` : ''}` : ''
 }
