@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/programme.js": {
+      "includeFiles": "birdmen-programmes/programme.html"
+    }
+  },
   "redirects": [
     {
       "source": "/secret",
@@ -41,7 +46,7 @@
   "rewrites": [
     {
       "source": "/birdmen-programmes/:slug",
-      "destination": "/birdmen-programmes/programme"
+      "destination": "/api/programme?slug=:slug"
     },
     {
       "source": "/book/:path*",
