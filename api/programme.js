@@ -29,16 +29,16 @@ function head(html, p) {
 module.exports = async (req, res) => {
   const html = fs.readFileSync(path.join(process.cwd(), 'birdmen-programmes', 'programme.html'), 'utf8')
   const slug = new URL(req.url, SITE).searchParams.get('slug') || ''
-  let page = html, keep = 30
+  let page = html, cache = 'no-store' // the plain page is never kept, or one slow moment would stay in link previews
   try {
-    const feed = await fetch(FEED, { signal: AbortSignal.timeout(2500) })
+    const feed = await fetch(FEED, { signal: AbortSignal.timeout(6000) })
     if (feed.ok) {
       const p = ((await feed.json()).programmes || []).find((g) => g.slug === slug)
-      if (p && p.name) { page = head(html, p); keep = 300 }
+      if (p && p.name) { page = head(html, p); cache = 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400' }
     }
   } catch { /* the page goes out as it is */ }
   res.statusCode = 200
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
-  res.setHeader('Cache-Control', `public, max-age=0, s-maxage=${keep}, stale-while-revalidate=86400`)
+  res.setHeader('Cache-Control', cache)
   res.end(page)
 }
