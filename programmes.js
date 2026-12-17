@@ -68,3 +68,12 @@ function dateLines(p, most, link) {
   const rest = p.dates.length - most
   return p.dates.length ? `<ul class="dl${link ? ' acts' : ''}">${p.dates.slice(0, most).map((d) => `<li class="${d.full ? 'full' : ''}"><span class="measure">${esc(dateWords(d.start_date, d.end_date))}</span><span class="dl-state">${seatBlocks(d)}<span class="places${d.full ? ' full' : ''}">${esc(d.places)}</span></span>${link && !d.full ? `<a href="${esc(applyUrl(p))}">Apply now</a>` : ''}</li>`).join('')}</ul>${rest > 0 ? `<p class="dl-more">${link ? '<a href="#dates">' : ''}${rest} more date${rest === 1 ? '' : 's'}${link ? '</a>' : ''}</p>` : ''}` : ''
 }
+
+// The hero photo moves at a quarter of the scroll speed. Off on phones and for people who ask for less motion.
+(() => {
+  const photo = document.querySelector('.hero .hero-photo'), ok = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)')
+  let waiting = false
+  const move = () => { waiting = false; photo.style.transform = ok.matches && scrollY < innerHeight ? `translate3d(0, ${Math.round(scrollY * 0.25)}px, 0)` : '' }
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(move) } }, { passive: true })
+  ok.addEventListener('change', move)
+})()
