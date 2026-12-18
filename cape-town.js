@@ -6,13 +6,12 @@
   addEventListener('scroll', showBar, { passive: true }); showBar()
 
   const price = (label, n) => `<div><dt>${label}</dt><dd class="measure">${esc(zar(n))}</dd></div>`
-  function card(p, line, points, more) {
+  function card(p, line, more) {
     const local = p.price_local_from != null ? price('With a local SAHPA licence', p.price_local_from) : ''
     return `<article class="pc prog">
       <div class="pc-photo"><img src="${esc(photo(p))}" alt="" loading="lazy" /></div>
       <div class="pc-body"><h3>${esc(p.name)}</h3><p class="pc-line">${line}</p>
         ${p.price_from == null ? '<p>Price on request</p>' : `<dl class="money">${price(p.per_day ? 'Per pilot, a day' : 'Per pilot', p.price_from)}${local}${more}</dl>`}
-        <ul>${points.filter(Boolean).map((t) => `<li>${t}</li>`).join('')}</ul>
         <div class="acts"><a class="btn" href="${esc(applyUrl(p))}">Apply</a><a class="link" href="/birdmen-programmes/${encodeURIComponent(p.slug)}">More info</a></div>
       </div></article>`
   }
@@ -49,16 +48,19 @@
     }
     const group = tour && tour.group ? (tour.group_min && tour.group_min < tour.group ? `${tour.group_min} to ${tour.group} pilots` : `Up to ${tour.group} pilots`) : ''
     const cards = [
-      day && card(day, 'One day at a time. Book one day or several.', ['Guide and driver', 'Up to 300 km of driving', day.group ? `Up to ${day.group} pilots` : ''], ''),
-      tour && card(tour, `${tour.days > 1 ? `${tour.days} guiding days` : 'A set of guiding days'} with the same group.`, [
-        group, tour.deposit ? 'The deposit holds your dates. You pay the balance before the tour.' : '',
-        day && day.price_from != null ? `Extra days at the day rate, ${esc(zar(day.price_from))}` : 'Extra days at the day rate',
-        'Transport included if you stay near Table View', 'Airport pickup and accommodation on request'], tour.deposit ? price('Deposit', tour.deposit) : ''),
+      day && card(day, 'One day at a time. Book one day or several.', ''),
+      tour && card(tour, `A multi-day package: ${tour.days > 1 ? `${tour.days} guiding days` : 'a set of guiding days'} with the same group.`, tour.deposit ? price('Deposit', tour.deposit) : ''),
     ].filter(Boolean)
     // The lowest pilot level is set per programme in FlowDeck. Day Guiding leads; the tour is used when it has none.
     const level = [day, tour].map((p) => p && Number(p.min_ippi)).find((n) => n >= 3 && n <= 5)
     // "No minimum" is a choice too, so the row goes instead of staying "To be confirmed".
     if (level) $('minLevel').textContent = `IPPI ${level} or higher`; else $('minLevel').closest('dl').hidden = true
+    // The details of the package sit in "What is included?", not on the card.
+    if (tour) {
+      $('tourMore').textContent = [group && `The group is ${group.replace(/^Up to/, 'up to')}.`, tour.deposit ? 'The deposit holds your dates, and you pay the balance before the start.' : '',
+        day && day.price_from != null ? `Extra days cost the day rate, ${zar(day.price_from)}.` : 'Extra days cost the day rate.'].filter(Boolean).join(' ')
+      $('tourMore').hidden = false
+    }
     $('cards').innerHTML = cards.join('') || '<p class="msg">Prices are not online at the moment. Please send us a message.</p>'
     if (!page) { gallery([], []); return }
     if (https(page.photo)) $('heroPhoto').style.backgroundImage = `url('${sized(page.photo, innerWidth > 800 ? 'l' : 'm')}')`
