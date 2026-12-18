@@ -33,6 +33,9 @@
 .faq summary { cursor: pointer; padding: var(--space-4) var(--space-6); font-weight: 500; font-size: 1.125rem; }
 .faq summary:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .faq details > div { padding: 0 var(--space-6) var(--space-6); display: grid; gap: var(--space-3); max-width: 66ch; }
+.stays { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+.stays b { font-weight: 500; } .stays small { display: block; color: var(--color-muted); font-size: var(--text-small); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-8); }
 .shot { position: relative; display: block; padding: 0; border: 0; background: var(--color-lift); color: inherit; font: inherit; cursor: pointer; aspect-ratio: 4 / 3; overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) contrast(1.1); transition: transform 0.4s ease-out; }

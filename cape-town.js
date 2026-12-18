@@ -1,4 +1,4 @@
-// Fills the Cape Town page from FlowDeck: prices and deposits from the programmes, the rest from Settings, Flying sites.
+// Fills the Cape Town page from FlowDeck: prices and deposits from the programmes, the rest from Settings (Flying sites, Places to stay).
 (() => {
   const $ = (id) => document.getElementById(id), https = (u) => (/^https:\/\/\S+$/.test(u || '') ? u : '')
   const bar = $('bar'), hero = document.querySelector('.hero .go')
@@ -60,7 +60,11 @@
     if (https(page.photo)) $('heroPhoto').style.backgroundImage = `url('${sized(page.photo, innerWidth > 800 ? 'l' : 'm')}')`
     gallery(page.sites || [], (page.photos || []).filter((p) => https(p.url)))
     if (page.min_level) $('minLevel').textContent = page.min_level
-    if (page.other_activity) $('activity').textContent = page.other_activity
-    if (page.stay) $('stay').textContent = page.stay
+    // Places to stay come from FlowDeck, Settings, Places to stay. With none, the answer is only the line about Table View.
+    const stays = (page.stays || []).filter((x) => x && x.name)
+    if (stays.length) {
+      $('stays').innerHTML = stays.map((x) => `<li>${https(x.url) ? `<a class="link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}<span class="sr-only"> (opens in a new tab)</span></a>` : `<b>${esc(x.name)}</b>`}${x.area ? `<span>, ${esc(x.area)}</span>` : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}</li>`).join('')
+      $('stays').hidden = false
+    }
   }).catch(() => { $('cards').innerHTML = '<p class="msg">The prices did not load. Please reload the page, or <a href="/birdmen-programmes">see all programmes</a>.</p>'; $('shots').innerHTML = '<p class="msg">The photos did not load.</p>' })
 })()
