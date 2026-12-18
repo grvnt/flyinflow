@@ -61,6 +61,12 @@
         day && day.price_from != null ? `Extra days cost the day rate, ${zar(day.price_from)}.` : 'Extra days cost the day rate.'].filter(Boolean).join(' ')
       $('tourMore').hidden = false
     }
+    // Our other programmes, as a short list. Each one opens the programmes page.
+    const others = programmes.filter((p) => p !== day && p !== tour && p.slug && p.name)
+    if (others.length) {
+      $('ways').innerHTML = others.map((p) => `<li><a href="/birdmen-programmes"><img src="${esc(photo(p, 's'))}" alt="" loading="lazy" /><span><b>${esc(p.name)}</b>${p.tagline ? `<small>${esc(p.tagline)}</small>` : ''}</span></a></li>`).join('')
+      $('moreWays').hidden = false
+    }
     $('cards').innerHTML = cards.join('') || '<p class="msg">Prices are not online at the moment. Please send us a message.</p>'
     if (!page) { gallery([], []); return }
     if (https(page.photo)) $('heroPhoto').style.backgroundImage = `url('${sized(page.photo, innerWidth > 800 ? 'l' : 'm')}')`
