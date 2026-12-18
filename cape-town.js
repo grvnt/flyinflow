@@ -55,11 +55,14 @@
         day && day.price_from != null ? `Extra days at the day rate, ${esc(zar(day.price_from))}` : 'Extra days at the day rate',
         'Transport included if you stay near Table View', 'Airport pickup and accommodation on request'], tour.deposit ? price('Deposit', tour.deposit) : ''),
     ].filter(Boolean)
+    // The lowest pilot level is set per programme in FlowDeck. Day Guiding leads; the tour is used when it has none.
+    const level = [day, tour].map((p) => p && Number(p.min_ippi)).find((n) => n >= 3 && n <= 5)
+    // "No minimum" is a choice too, so the row goes instead of staying "To be confirmed".
+    if (level) $('minLevel').textContent = `IPPI ${level} or higher`; else $('minLevel').closest('dl').hidden = true
     $('cards').innerHTML = cards.join('') || '<p class="msg">Prices are not online at the moment. Please send us a message.</p>'
     if (!page) { gallery([], []); return }
     if (https(page.photo)) $('heroPhoto').style.backgroundImage = `url('${sized(page.photo, innerWidth > 800 ? 'l' : 'm')}')`
     gallery(page.sites || [], (page.photos || []).filter((p) => https(p.url)))
-    if (page.min_level) $('minLevel').textContent = page.min_level
     // Places to stay come from FlowDeck, Settings, Places to stay. With none, the answer is only the line about Table View.
     const stays = (page.stays || []).filter((x) => x && x.name)
     if (stays.length) {

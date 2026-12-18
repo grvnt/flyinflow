@@ -76,6 +76,7 @@
     const showBar = () => bar.classList.toggle('show', offer.getBoundingClientRect().bottom < 0)
     addEventListener('scroll', showBar, { passive: true }); showBar()
 
+    const level = [3, 4, 5].includes(Number(p.min_ippi)) ? Number(p.min_ippi) : 0
     const facts = [
       p.per_day ? ['By the day', 'Book one day or several', 'sun'] : p.days > 1 ? [`${p.days} days`, 'Length of the trip', 'days'] : null,
       p.group > 0 ? [p.group === 1 ? '1 pilot' : `Up to ${p.group} pilots`, p.group === 1 ? 'One to one with your coach' : 'In one group', 'group'] : null,
@@ -108,10 +109,10 @@
       ${facts.length ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b, k]) => `<li>${icon(k)}<strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
       ${p.about ? `<section><div class="wrap days"><div class="stick"><h2>About ${esc(p.name)}</h2>${FLIGHT}</div><ol class="timetable">${rows(p.about)}</ol></div>${video ? `<div class="wrap">${video}</div>` : ''}</section>` : ''}
       <section><div class="wrap photos n${shots.length}">${shots.join('')}</div></section>
-      ${p.included || p.not_included || p.for_whom ? `<section><div class="wrap"><h2>What you get</h2><div class="price cols${[p.included, p.not_included, p.for_whom].filter(Boolean).length}">
+      ${p.included || p.not_included || p.for_whom || level ? `<section><div class="wrap"><h2>What you get</h2><div class="price cols${[p.included, p.not_included, p.for_whom || level].filter(Boolean).length}">
         ${p.included ? `<div><h3>Included</h3><ul class="yes">${lines(p.included)}</ul></div>` : ''}
         ${p.not_included ? `<div><h3>Not included</h3><ul class="no">${lines(p.not_included)}</ul></div>` : ''}
-        ${p.for_whom ? `<div class="stay"><h3>Who it is for</h3><div class="rich">${rich(p.for_whom)}</div></div>` : ''}
+        ${p.for_whom || level ? `<div class="stay"><h3>Who it is for</h3>${level ? `<p class="level">Pilot level: IPPI ${level} or higher</p>` : ''}${p.for_whom ? `<div class="rich">${rich(p.for_whom)}</div>` : ''}</div>` : ''}
       </div></div></section>` : ''}
       <section><div class="wrap guides">${guides}</div></section>
       <section class="close"><div class="wrap">
