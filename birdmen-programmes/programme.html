@@ -18,7 +18,7 @@
   <div class="hero-photo" id="heroPhoto"></div>
   <nav class="nav wrap" aria-label="Main">
     <a href="/"><img src="/birdmen-logo.png" alt="Birdmen Paragliding" /></a>
-    <ul><li><a href="/birdmen-programmes">All programmes</a></li><li><a href="/book/welcome">Existing application</a></li></ul>
+    <ul><li><a href="/paragliding-cape-town">Cape Town Guiding</a></li><li><a href="/birdmen-programmes">All programmes</a></li><li><a href="/book/welcome">Existing application</a></li></ul>
   </nav>
   <div class="hero-body wrap">
     <div><h1 id="name">&nbsp;</h1><p id="line"></p></div>
@@ -109,10 +109,10 @@
       ${facts.length ? `<section class="facts"><div class="wrap"><ul>${facts.map(([a, b, k]) => `<li>${icon(k)}<strong class="measure">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div></section>` : ''}
       ${p.about ? `<section><div class="wrap days"><div class="stick"><h2>About ${esc(p.name)}</h2>${FLIGHT}</div><ol class="timetable">${rows(p.about)}</ol></div>${video ? `<div class="wrap">${video}</div>` : ''}</section>` : ''}
       <section><div class="wrap photos n${shots.length}">${shots.join('')}</div></section>
-      ${p.included || p.not_included || p.for_whom || level ? `<section><div class="wrap"><h2>What you get</h2><div class="price cols${[p.included, p.not_included, p.for_whom || level].filter(Boolean).length}">
+      ${p.included || p.not_included || p.for_whom || level ? `<section><div class="wrap"><h2>${p.included || p.not_included ? 'What you get' : 'Who it is for'}</h2><div class="price cols${[p.included, p.not_included, p.for_whom || level].filter(Boolean).length}">
         ${p.included ? `<div><h3>Included</h3><ul class="yes">${lines(p.included)}</ul></div>` : ''}
         ${p.not_included ? `<div><h3>Not included</h3><ul class="no">${lines(p.not_included)}</ul></div>` : ''}
-        ${p.for_whom || level ? `<div class="stay"><h3>Who it is for</h3>${level ? `<p class="level">Pilot level: IPPI ${level} or higher</p>` : ''}${p.for_whom ? `<div class="rich">${rich(p.for_whom)}</div>` : ''}</div>` : ''}
+        ${p.for_whom || level ? `<div class="stay">${p.included || p.not_included ? '<h3>Who it is for</h3>' : ''}${level ? `<p class="level">Pilot level: IPPI ${level} or higher</p>` : ''}${p.for_whom ? `<div class="rich">${rich(p.for_whom)}</div>` : ''}</div>` : ''}
       </div></div></section>` : ''}
       <section><div class="wrap guides">${guides}</div></section>
       <section class="close"><div class="wrap">

@@ -40,7 +40,7 @@
   }
 
   fetch(`${FEED}?page=cape-town`).then((r) => { if (!r.ok) throw new Error('not loaded'); return r.json() }).then(({ programmes = [], page }) => {
-    const find = (slug) => programmes.find((p) => p.slug === slug), day = find('day-guiding'), tour = find('cape-local-tour')
+    const find = (slug) => programmes.find((p) => p.slug === slug), day = find('day-guiding'), tour = find('cape-paragliding-tour') || find('cape-local-tour')
     if (day) {
       const far = String(day.included || '').split('\n').find((l) => /R\s?\d+ per km/i.test(l))
       const rate = far && /R\s?(\d+) per km/i.exec(far)

@@ -41,6 +41,11 @@
       "source": "/fly-with-birdmen",
       "destination": "/birdmen-programmes",
       "permanent": false
+    },
+    {
+      "source": "/birdmen-programmes/cape-local-tour",
+      "destination": "/birdmen-programmes/cape-paragliding-tour",
+      "permanent": false
     }
   ],
   "rewrites": [
